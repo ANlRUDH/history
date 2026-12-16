@@ -17,6 +17,7 @@ import { ALL_EVENTS, ERA_META, TIME_SLICES } from './data/timelineData';
 import { StoryMap } from './components/StoryMap';
 import { EventReaderDrawer } from './components/EventReaderDrawer';
 import { TimelineBar } from './components/TimelineBar';
+import { assetUrl } from './utils/assetUrl';
 import type { EventKind, ExamTag, HistoryEvent } from './types';
 
 const STORAGE_KEY = 'itihasa_atlas_studied_v1';
@@ -423,9 +424,15 @@ export function App() {
       {/* Slim Single-Row Top Navigation & Filter Bar */}
       <header className="top-hud">
         <div className="brand-block">
-          <div className="brand-emblem">🗺️</div>
+          <div className="brand-emblem">
+            <img
+              src={assetUrl('/gandhi-laser.jpg')}
+              alt="History"
+              className="brand-emblem-img"
+            />
+          </div>
           <div className="brand-text">
-            <h1>Itihasa Atlas</h1>
+            <h1>History</h1>
             <span className="brand-sub">APPSC G1 • G2 • SSC CGL</span>
           </div>
         </div>
