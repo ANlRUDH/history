@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookMarked,
+  Check,
   CheckCircle2,
+  Copy,
   Download,
   Eye,
   EyeOff,
@@ -18,6 +20,7 @@ import { StoryMap } from './components/StoryMap';
 import { EventReaderDrawer } from './components/EventReaderDrawer';
 import { TimelineBar } from './components/TimelineBar';
 import { assetUrl } from './utils/assetUrl';
+import { buildEventStudyPrompt, copyTextToClipboard } from './utils/studyPrompt';
 import type { EventKind, ExamTag, HistoryEvent } from './types';
 
 const STORAGE_KEY = 'itihasa_atlas_studied_v1';
@@ -102,9 +105,11 @@ export function App() {
   const [recallMode, setRecallMode] = useState(false);
   const [onlyUnstudied, setOnlyUnstudied] = useState(false);
   const [studiedIds, setStudiedIds] = useState<Set<string>>(() => loadStudied());
+  const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const hudControlsRef = useRef<HTMLDivElement | null>(null);
+  const copyTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -332,6 +337,26 @@ export function App() {
       return next;
     });
   }, []);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) window.clearTimeout(copyTimeoutRef.current);
+    };
+  }, []);
+
+  const handleCopyPrompt = useCallback(
+    async (ev: HistoryEvent) => {
+      const prompt = buildEventStudyPrompt(ev, currentSlice);
+      const ok = await copyTextToClipboard(prompt);
+      if (!ok) return;
+      if (copyTimeoutRef.current) window.clearTimeout(copyTimeoutRef.current);
+      setCopiedPromptId(ev.id);
+      copyTimeoutRef.current = window.setTimeout(() => {
+        setCopiedPromptId((curr) => (curr === ev.id ? null : curr));
+      }, 1800);
+    },
+    [currentSlice]
+  );
 
   const exportProgress = useCallback(() => {
     const payload = JSON.stringify({ version: 1, studied: [...studiedIds] }, null, 2);
@@ -758,18 +783,33 @@ export function App() {
                   {currentSlice.events.map((ev, idx) => {
                     const isSel = selectedEvent?.id === ev.id;
                     const done = studiedIds.has(ev.id);
+                    const isCopied = copiedPromptId === ev.id;
                     return (
-                      <button
-                        key={ev.id}
-                        type="button"
-                        className={`sim-item ${isSel ? 'selected' : ''}`}
-                        onClick={() => handleSelectEvent(ev)}
-                      >
-                        <span className="sim-num">{idx + 1}</span>
-                        <span className="sim-emoji">{kindBadge(ev.kind)}</span>
-                        <span className="sim-title">{ev.title}</span>
-                        {done && <CheckCircle2 size={14} className="sim-done-icon" />}
-                      </button>
+                      <div key={ev.id} className="sim-row">
+                        <button
+                          type="button"
+                          className={`sim-item ${isSel ? 'selected' : ''}`}
+                          onClick={() => handleSelectEvent(ev)}
+                        >
+                          <span className="sim-num">{idx + 1}</span>
+                          <span className="sim-emoji">{kindBadge(ev.kind)}</span>
+                          <span className="sim-title">{ev.title}</span>
+                          {done && <CheckCircle2 size={14} className="sim-done-icon" />}
+                        </button>
+                        <button
+                          type="button"
+                          className={`sim-copy-btn ${isCopied ? 'copied' : ''}`}
+                          onClick={() => void handleCopyPrompt(ev)}
+                          aria-label={`Copy AI summary prompt for ${ev.title}`}
+                          title={
+                            isCopied
+                              ? 'Prompt copied!'
+                              : 'Copy short illustrated summary prompt (ChatGPT / Gemini / Claude)'
+                          }
+                        >
+                          {isCopied ? <Check size={13} /> : <Copy size={13} />}
+                        </button>
+                      </div>
                     );
                   })}
                 </div>
@@ -839,6 +879,8 @@ export function App() {
             }
             drawerHalf={drawerHalf}
             onToggleDrawerHalf={() => setDrawerHalf((v) => !v)}
+            isPromptCopied={selectedEvent ? copiedPromptId === selectedEvent.id : false}
+            onCopyPrompt={selectedEvent ? () => void handleCopyPrompt(selectedEvent) : undefined}
             onClose={() => setDrawerOpen(false)}
           />
         )}

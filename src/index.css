@@ -635,11 +635,19 @@ h3,
   margin-bottom: 2px;
 }
 
+.sim-row {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+}
+
 .sim-item {
   display: flex;
   align-items: center;
   gap: 7px;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   text-align: left;
   background: var(--surface);
   border: 1.5px solid var(--border);
@@ -650,6 +658,38 @@ h3,
   font-weight: 600;
   color: var(--ink);
   transition: all 0.15s ease;
+}
+
+.sim-copy-btn {
+  width: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.sim-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--chip-hover);
+}
+
+.sim-copy-btn.copied {
+  border-color: #10b981;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+:root[data-theme='dark'] .sim-copy-btn.copied {
+  border-color: #34d399;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.16);
 }
 
 .sim-item:hover {
@@ -968,6 +1008,18 @@ h3,
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-deep);
+}
+
+.drawer-width-btn.copied {
+  border-color: #10b981;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+:root[data-theme='dark'] .drawer-width-btn.copied {
+  border-color: #34d399;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.16);
 }
 
 .kind-pill,

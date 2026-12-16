@@ -3,9 +3,11 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
   Circle,
   Compass,
+  Copy,
   MapPin,
   Maximize2,
   Minimize2,
@@ -37,6 +39,8 @@ interface EventReaderDrawerProps {
   eventPositionLabel?: string;
   drawerHalf?: boolean;
   onToggleDrawerHalf?: () => void;
+  isPromptCopied?: boolean;
+  onCopyPrompt?: () => void;
   onClose: () => void;
 }
 
@@ -67,6 +71,8 @@ export function EventReaderDrawer({
   eventPositionLabel,
   drawerHalf = false,
   onToggleDrawerHalf,
+  isPromptCopied = false,
+  onCopyPrompt,
   onClose,
 }: EventReaderDrawerProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -124,6 +130,21 @@ export function EventReaderDrawer({
           ))}
         </div>
         <div className="drawer-topbar-actions">
+          {onCopyPrompt && (
+            <button
+              type="button"
+              className={`drawer-width-btn ${isPromptCopied ? 'copied' : ''}`}
+              onClick={onCopyPrompt}
+              title={
+                isPromptCopied
+                  ? 'AI summary prompt copied!'
+                  : 'Copy short illustrated summary prompt (ChatGPT / Gemini / Claude)'
+              }
+            >
+              {isPromptCopied ? <Check size={13} /> : <Copy size={13} />}
+              <span>{isPromptCopied ? 'Copied' : 'Prompt'}</span>
+            </button>
+          )}
           {onToggleDrawerHalf && (
             <button
               type="button"
