@@ -162,6 +162,8 @@ export const MAJOR_RIVERS: RiverPath[] = [
   {
     name: 'Narmada',
     ancientName: 'Reva',
+    labelIndex: 3,
+    labelOffset: [-26, 15],
     points: [
       { lon: 81.7, lat: 22.7 },
       { lon: 79.9, lat: 23.1 },

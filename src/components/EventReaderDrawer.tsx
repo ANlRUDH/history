@@ -362,7 +362,7 @@ export function EventReaderDrawer({
 
         {event.story.andhraAngle && (
           <section className="callout-box callout-ap">
-            <div className="callout-title">📍 Andhra Pradesh / Deccan Angle (APPSC G1 & G2)</div>
+            <div className="callout-title">📍 Andhra Pradesh, Telangana & Deccan Angle (APPSC G1 & G2)</div>
             <p>{event.story.andhraAngle}</p>
           </section>
         )}
