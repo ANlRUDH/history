@@ -908,6 +908,68 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
           ],
         },
       },
+      {
+        id: 'qutb-shahis-golconda',
+        sliceId: 'mughal-zenith',
+        title: 'Qutb Shahis of Golconda, Hyderabad & Deccan Sultanates',
+        yearLabel: '1518 – 1687 CE',
+        kind: 'empire',
+        exams: ['G1', 'G2', 'CGL', 'AP'],
+        focus: { lon: 78.5, lat: 17.4 },
+        teaser: 'Ibrahim Quli ("Malkibharama"), Charminar (1591), Telugu literary patronage, Kollur diamonds & Akkanna–Madanna.',
+        artImage: '/markers/golconda-1687.jpg',
+        artCaption: 'Golconda Fort, Charminar (1591), and Deccan Indo-Islamic–Telugu synthesis.',
+        markers: [
+          {
+            id: 'golconda-fort',
+            label: 'Golconda Fort & Kollur Mines',
+            sublabel: 'Sultan Quli • Ibrahim "Malkibharama" • Akkanna–Madanna',
+            point: { lon: 78.4, lat: 17.38 },
+            icon: 'fort',
+            color: '#0f766e',
+            artImage: '/markers/golconda-1687.jpg',
+            detail: 'Founded by Sultan Quli Qutb-ul-Mulk (1518), Golconda became the world’s richest diamond emporium (Kollur mines on the Krishna produced the Koh-i-Noor, Hope & Darya-i-Noor). Ibrahim Quli Qutb Shah ("Malkibharama" to Telugu poets) championed Telugu literature, while the last king Abul Hasan Tana Shah appointed Hindu brothers Akkanna (minister) & Madanna (commander) before Aurangzeb’s 1687 siege.',
+            facts: ['Ibrahim Quli Qutb Shah patronized Addanki Gangadhara (Tapati Samvaranopakhyanam) & Kandukuri Rudrakavi', 'Kollur mines (Guntur/Palnadu, AP) made Golconda the diamond capital of the 17th-century world'],
+          },
+          {
+            id: 'charminar-hyd',
+            label: 'Charminar & Bhadrachalam (1591)',
+            sublabel: 'Muhammad Quli Qutb Shah • Bhakta Ramadasu',
+            point: { lon: 78.52, lat: 17.36 },
+            icon: 'temple',
+            color: '#b45309',
+            detail: 'In 1591, poet-king Muhammad Quli Qutb Shah (author of Kulliyat-i-Muhammad Quli in Dakhani Urdu) founded Hyderabad city around the iconic four-arched Charminar & Mecca Masjid. Under Tana Shah, Bhadrachalam tahsildar Kancherla Gopanna ("Bhakta Ramadasu") used state revenue to build the Sri Rama temple at Bhadrachalam, composing immortal Telugu Keertanas during his imprisonment in Golconda.',
+            facts: ['Hyderabad founded 1591 (Charminar = plague-ending commemoration)', 'Bhakta Ramadasu (Kancherla Gopanna) composed Dasarathi Shatakamu & Rama Keertanas'],
+          },
+        ],
+        story: {
+          backdrop:
+            'After the Bahmani Sultanate splintered into five Deccan Sultanates, the Qutb Shahis of Golconda ruled Telangana and Coastal Andhra for 170 years (1518–1687 CE), bridging Persian-Dakhani and Telugu cultures.',
+          whatHappened:
+            'Sultan Quli Qutb-ul-Mulk declared independence in 1518; Jamsheed and Subhan were followed by Ibrahim Quli Qutb Shah (who spent seven years in Vijayanagara exile and became beloved as "Malkibharama" for patronizing Telugu poets Addanki Gangadhara, Ponnaganti Telaganarya — Yayati Charitram in Achcha Telugu — and Kandukuri Rudrakavi). Muhammad Quli Qutb Shah founded Hyderabad (1591) and built Charminar. Later, Abul Hasan Tana Shah relied on Brahmin ministers Akkanna & Madanna until Aurangzeb captured Golconda in 1687.',
+          whyItMatters:
+            'Core APPSC Group 1 & Group 2 AP History unit explaining medieval Telangana–Andhra composite culture, Telugu literary growth under Muslim rulers, and the rise of Machilipatnam port.',
+          andhraAngle:
+            'Machilipatnam (Masulipatnam) thrived as Golconda’s premier international port for Kalamkari textiles & Kollur diamonds; Bhakta Ramadasu’s Bhadrachalam temple and Qutb Shahi Telugu-Persian bilingual firmans exemplify Deccani syncretism.',
+          mainsAngle:
+            'Analyze how the Qutb Shahis combined Indo-Persian statecraft with Telugu cultural patronage and maritime commerce through Machilipatnam, distinguishing them from northern Delhi/Mughal court patterns.',
+        },
+        keyFacts: [
+          { label: 'Qutb Shahi Rulers', value: 'Sultan Quli (founder, 1518) → Ibrahim Quli ("Malkibharama") → Muhammad Quli (Hyderabad/Charminar, 1591) → Abdullah Qutb Shah → Abul Hasan Tana Shah (last, defeated 1687)' },
+          { label: 'Telugu Literature at Golconda', value: 'Addanki Gangadhara (Tapati Samvaranopakhyanam), Ponnaganti Telaganarya (Yayati Charitram — first Achcha Telugu kavya), Kandukuri Rudrakavi, Bhakta Ramadasu (Dasarathi Shatakamu)' },
+          { label: 'Deccan Contemporaries', value: 'Bijapur Adil Shahis (Ibrahim Adil Shah II "Jagadguru", Gol Gumbaz of Muhammad Adil Shah) • Ahmadnagar Nizam Shahis (Chand Bibi, Malik Ambar’s guerrilla tactics)' },
+        ],
+        personalities: ['Ibrahim Quli Qutb Shah', 'Muhammad Quli Qutb Shah', 'Bhakta Ramadasu', 'Akkanna & Madanna', 'Malik Ambar', 'Chand Bibi'],
+        visualBreakdown: {
+          title: 'Five Deccan Sultanates (Post-Bahmani Fragmentation)',
+          items: [
+            { heading: 'Golconda (Qutb Shahis)', detail: 'Hyderabad/Charminar, Kollur diamonds, Machilipatnam port, Telugu patronage.', badge: '1518–1687' },
+            { heading: 'Bijapur (Adil Shahis)', detail: 'Gol Gumbaz (giant whispering dome), Ibrahim Rauza, Ibrahim Adil Shah II’s Kitab-i-Nauras.', badge: '1490–1686' },
+            { heading: 'Ahmadnagar (Nizam Shahis)', detail: 'Chand Bibi’s defence vs Akbar; Malik Ambar’s Bargi-giri guerrilla cavalry & land reform.', badge: '1490–1636' },
+            { heading: 'Bidar & Berar', detail: 'Barid Shahis of Bidar (Bidriware metalwork) & Imad Shahis of Berar (absorbed early).', badge: '1490–1619' },
+          ],
+        },
+      },
     ],
   },
   {

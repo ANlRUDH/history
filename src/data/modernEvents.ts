@@ -1134,16 +1134,16 @@ export const MODERN_SLICES: TimeSlice[] = [
           backdrop:
             'Even before Congress existed, peasants and Adivasis fought colonial revenue extraction, Zamindari evictions, moneylenders (Dikus), and Forest Acts banning shifting cultivation (Podu).',
           whatHappened:
-            'Sidhu & Kanhu Murmu led 60,000 Santhals in the Santhal Hul (1855), forcing the Santhal Parganas Tenancy Act. Bengali peasants struck against forced indigo cultivation (1859, immortalized in Dinabandhu Mitra’s Nil Darpan). Birsa Munda led the Ulgulan (1899–1900) for Khuntkatti collective land rights. In 1921, Malabar’s Moplah tenants revolted during Khilafat. In AP (1922–24), Alluri Sitarama Raju led Koya tribals in the Rampa/Manyam Rebellion against forced unpaid labour (Vetti) and oppressive forest laws.',
+            'Sidhu & Kanhu Murmu led 60,000 Santhals in the Santhal Hul (1855), forcing the Santhal Parganas Tenancy Act. Bengali peasants struck against forced indigo cultivation (1859, Dinabandhu Mitra’s Nil Darpan). Birsa Munda led the Ulgulan (1899–1900) for Khuntkatti rights. Later came Champaran (1917), Kheda (1918), Eka Movement (1921, Madari Pasi in Awadh), Moplah (1921), Bardoli Satyagraha (1928, Vallabhbhai Patel earning "Sardar"), All India Kisan Sabha (1936, Swami Sahajanand Saraswati & N.G. Ranga), Tebhaga (1946 Bengal), and Praja Mandal / All India States Peoples Conference (AISPC, 1927) movements in princely states. In AP (1922–24), Alluri Sitarama Raju led Koya tribals in the Rampa/Manyam Rebellion.',
           whyItMatters:
-            'Demonstrates continuous subaltern agency across Indian history — and tests exact leader-region matching in both APPSC and SSC CGL.',
+            'Demonstrates continuous subaltern and princely-state resistance across Indian history — and tests exact leader-region matching in both APPSC and SSC CGL.',
           andhraAngle:
-            'Alluri Sitarama Raju (born Pandrangi/Mogallu; raided Chintapalli, Krishnadevipeta, Rajavommangi police stations; martyred May 7, 1924 at Koyyuru) is a top APPSC icon. In Telangana (1946–51), peasants led by Andhra Mahasabha & CPI sparked the Telangana Peasant Armed Struggle (Chityala Ailamma defending land, Doddi Komaraiah’s July 1946 martyrdom at Kadivendi, abolishing Vetti forced labour & distributing 10 lakh acres before ending in Oct 1951).',
+            'Alluri Sitarama Raju (born Pandrangi/Mogallu; raided Chintapalli, Krishnadevipeta, Rajavommangi police stations; martyred May 7, 1924 at Koyyuru) is a top APPSC icon. In Telangana (1946–51), Andhra Mahasabha & CPI led the historic Telangana Armed Peasant Struggle (Chityala Ailamma’s land stand, Doddi Komaraiah’s July 1946 martyrdom at Kadivendi, Puchalapalli Sundarayya, abolishing Vetti forced labour & distributing 10 lakh acres until Oct 1951).',
         },
         keyFacts: [
-          { label: 'Match-the-Following', value: 'Santhal 1855 (Sidhu-Kanhu) • Indigo 1859 (Biswas bros, Nil Darpan) • Pabna 1873 • Deccan Riots 1875 (Deccan Agriculturists’ Relief Act 1879) • Vasudev Balwant Phadke (1879 Maharashtra) • Munda 1899 (Birsa) • Bardoli 1928 (Patel) • Tebhaga 1946 • Telangana Armed Struggle (1946–51)' },
+          { label: 'Match-the-Following', value: 'Santhal 1855 (Sidhu-Kanhu) • Indigo 1859 (Biswas bros) • Deccan Riots 1875 • Munda 1899 (Birsa) • Eka 1921 (Madari Pasi) • Rampa 1922 (Alluri) • Bardoli 1928 (Sardar Patel) • AIKS 1936 (Swami Sahajanand Saraswati & N.G. Ranga) • AISPC/Praja Mandals (1927) • Tebhaga 1946 • Telangana Armed Struggle (1946–51, Sundarayya/Ilamma/Komaraiah)' },
         ],
-        personalities: ['Sidhu & Kanhu', 'Dinabandhu Mitra', 'Birsa Munda', 'Alluri Sitarama Raju'],
+        personalities: ['Sidhu & Kanhu', 'Birsa Munda', 'Alluri Sitarama Raju', 'Swami Sahajanand Saraswati', 'N.G. Ranga', 'Chakali Ilamma'],
       },
     ],
   },
@@ -1433,7 +1433,7 @@ export const MODERN_SLICES: TimeSlice[] = [
             'AP shone brightest during NCM: Duggirala Gopalakrishnayya evacuated all 15,000 residents of Chirala-Perala to "Ramnagar" (1921); Parvataneni Veerayya Chowdary led the Pedanandipadu no-tax campaign; Kanneganti Hanumanthu led the Palnadu Pullari (forest-tax) Satyagraha; and Pingali Venkayya designed the Congress flag at the 1921 Vijayawada AICC!',
         },
         keyFacts: [
-          { label: 'Swaraj Party (1923)', value: 'C.R. Das (President) & Motilal Nehru (Secretary) — "Pro-Changers" vs "No-Changers" (Patel, Rajendra Prasad)' },
+          { label: 'Swaraj Party (1923)', value: 'Formed Jan 1, 1923 after Gaya 1922 split: C.R. Das (Pres.) & Motilal Nehru (Sec.) — "Pro-Changers" vs "No-Changers" (Patel, Rajendra Prasad); Vithalbhai Patel elected 1st Indian Speaker of Central Legislative Assembly (1925)' },
           { label: 'AP Highlights', value: '1921 Vijayawada AICC (Pingali Venkayya’s flag) • Chirala-Perala • Pedanandipadu • Palnadu' },
         ],
         personalities: ['Ali Brothers', 'C.R. Das', 'Motilal Nehru', 'Duggirala Gopalakrishnayya', 'Pingali Venkayya'],
@@ -1747,7 +1747,7 @@ export const MODERN_SLICES: TimeSlice[] = [
             'Kala Venkata Rao drafted the famous "Kurnool Circular" (Andhra Circular, July 1942) urging non-violent disruption of rails/telegraphs; Tenali & Bhimavaram witnessed fierce August Kranti protests.',
         },
         keyFacts: [
-          { label: 'Individual Satyagraha (1940)', value: '1st: Acharya Vinoba Bhave • 2nd: Jawaharlal Nehru • 3rd: Brahma Dutt' },
+          { label: 'August Offer & Individual Satyagraha (1940)', value: 'August Offer (Linlithgow, Aug 1940): 1st explicit Dominion Status + Constituent Assembly promise, rejected by INC • Individual Satyagraha (Oct 1940): 1st Acharya Vinoba Bhave, 2nd Jawaharlal Nehru, 3rd Brahma Dutt' },
           { label: 'Parallel Governments (1942)', value: 'Ballia (Chittu Pandey), Tamluk (Jatiya Sarkar), Satara (Prati Sarkar — Nana Patil, longest)' },
         ],
         personalities: ['Mahatma Gandhi', 'Aruna Asaf Ali', 'Usha Mehta', 'Jayaprakash Narayan', 'Vinoba Bhave'],
@@ -1869,7 +1869,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Cabinet Mission Trio', value: 'Lord Pethick-Lawrence, Sir Stafford Cripps, A.V. Alexander (March 1946)' },
-          { label: 'Road to Partition', value: '1940 Lahore Resolution • 1945 Shimla Conference • Aug 16, 1946 Direct Action Day' },
+          { label: 'Road to Partition', value: '1940 Lahore Resolution • 1945 Wavell Plan & Shimla Conference (deadlocked on League monopoly over Muslim seats) • Feb 1946 RIN Mutiny (HMIS Talwar) • Aug 16, 1946 Direct Action Day' },
           { label: 'Interim Govt (Sept 1946)', value: 'Nehru (VP & External Affairs) • Patel (Home/I&B) • Rajendra Prasad (Food & Agri) • Baldev Singh (Defence) • Liaquat Ali Khan (Finance) • Asaf Ali (Railways) • Jagjivan Ram (Labour)' },
           { label: 'Key Dates', value: 'Interim Govt: Sept 2, 1946 • Constituent Assembly 1st Meet: Dec 9, 1946 • Mountbatten Plan: June 3, 1947 • Indian Independence Bill introduced by PM Attlee: July 4, 1947 • Independence: Aug 15, 1947' },
         ],

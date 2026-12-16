@@ -93,35 +93,46 @@ export const ANCIENT_SLICES: TimeSlice[] = [
             detail: 'Jorwe Culture (~1400–700 BCE) centres in Maharashtra. Daimabad (Pravara river) is the southernmost Harappan outpost and yielded a famous 60-kg solid bronze chariot, elephant, rhino & buffalo hoard. Inamgaon (Ghod river) reveals chiefdom-level irrigation canals, mud houses, and urn burials under floors.',
             facts: ['Daimabad: Southernmost IVC limit + 4 iconic bronze sculptures', 'Inamgaon: Planned Jorwe village with granary & mother-goddess figurines'],
           },
+          {
+            id: 'megalithic-adichanallur',
+            label: 'Adichanallur / Janampet (Megaliths)',
+            sublabel: 'South India & AP • Iron Age Urn & Dolmen Burials',
+            point: { lon: 77.9, lat: 8.6 },
+            icon: 'dig',
+            color: '#475569',
+            detail: 'Megalithic Culture (~1000 BCE – 300 CE) spans South India and Andhra–Telangana (Adichanallur in TN, Brahmagiri & Maski in Karnataka, Nagarjunakonda, Yeleswaram, Janampet & Pochampad in AP/Telangana). Characterized by massive stone-circle, cist, dolmen & menhir burials containing iron sickles/weapons and Black-and-Red Ware (BRW) pottery.',
+            facts: ['Burial types: Dolmens, Cairn circles, Menhirs & Urn burials (Adichanallur)', 'Pottery & Metal: Black-and-Red Ware (BRW) + early Iron Age sickles, axes & horse bits'],
+          },
         ],
         story: {
           backdrop:
             'Before cities or writing existed in India, human groups adapted across Ice Age river terraces, rock shelters, and alluvial valleys for hundreds of thousands of years.',
           whatHappened:
-            'Palaeolithic hunter-gatherers used quartzite handaxes and cleavers (Sohan Valley, Attirampakkam, Kurnool caves). During the Mesolithic (~10,000–6000 BCE), microliths and domestication appeared (Bagor, Adamgarh, Bhimbetka cave paintings). The Neolithic Revolution (~7000 BCE at Mehrgarh) introduced wheat/barley cultivation, polished stone axes, pottery, pit-dwellings (Burzahom), and Deccan cattle ash-mounds (Utnur, Piklihal). Finally, Chalcolithic cultures (Ahar-Banas, Malwa, Jorwe/Inamgaon) combined copper tools with painted black-and-red pottery.',
+            'Palaeolithic hunter-gatherers used quartzite handaxes and cleavers (Sohan Valley, Attirampakkam, Kurnool caves). During the Mesolithic (~10,000–6000 BCE), microliths and domestication appeared (Bagor, Adamgarh, Bhimbetka cave paintings). The Neolithic Revolution (~7000 BCE at Mehrgarh) introduced wheat/barley cultivation, polished stone axes, pottery, pit-dwellings (Burzahom), and Deccan cattle ash-mounds (Utnur, Piklihal). Chalcolithic cultures (Ahar-Banas, Malwa, Jorwe/Inamgaon) used copper with painted pottery, followed in South India by the Iron Age Megalithic burial culture (Adichanallur, Brahmagiri, Nagarjunakonda, Janampet).',
           whyItMatters:
-            'Neolithic farming surpluses in the Indus foothills directly laid the foundation for the urban Harappan civilisation.',
+            'Neolithic farming surpluses in the Indus foothills laid the foundation for Harappan cities, while South Indian Megalithic iron tools cleared Deccan black soil for Sangam and Satavahana kingdoms.',
           mainsAngle:
-            'Trace the ecological shift from Pleistocene hunting-foraging to Holocene sedentism, and how regional Chalcolithic cultures (except Harappa) stayed rural because copper was scarce compared to later Iron.',
+            'Trace the ecological shift from Pleistocene hunting-foraging to Holocene sedentism, and contrast North India’s Chalcolithic/PGW transition with South India’s direct Neolithic → Iron Age Megalithic leap.',
           andhraAngle:
-            'Billa Surgam / Muchchatla Chintamanu Gavi (Kurnool/Nandyal Caves) & Belum Caves (Nandyal) preserve AP Palaeolithic cave strata and rare bone tools; Nagarjunakonda and Utnur/Palavoy represent major Deccan/Andhra Neolithic sites.',
+            'Billa Surgam / Muchchatla Chintamanu Gavi (Kurnool/Nandyal Caves) & Belum Caves preserve AP Palaeolithic strata; Utnur & Palavoy represent Neolithic ash-mounds; and Nagarjunakonda, Yeleswaram & Janampet preserve rich AP/Telangana Megalithic cist & stone-circle burials.',
         },
         keyFacts: [
           { label: 'Oldest Palaeolithic site', value: 'Bori (Maharashtra) / Attirampakkam (TN) / Pallavaram (Robert Bruce Foote, 1863)' },
           { label: 'Mesolithic traits', value: 'Microliths; Bhimbetka rock art (V.S. Wakankar); Bagor (Rajasthan)' },
           { label: 'Earliest agriculture', value: 'Mehrgarh (wheat, barley, cotton ~7000 BCE); Koldihwa (early rice)' },
           { label: 'Unique Neolithic', value: 'Burzahom (pit dwellings, dog burial with master); Chirand (antler bone tools)' },
-          { label: 'Chalcolithic cultures', value: 'Ahar-Banas (Tamravati), Kayatha, Malwa, Jorwe (Daimabad bronze chariot)' },
-          { label: 'Pottery Sequence (Exam Key)', value: 'Neolithic (widespread handmade/wheel coarse pottery) → Chalcolithic (Black & Red Ware, Ochre Coloured Pottery) → Iron Age (Black Slipped Ware & Painted Grey Ware / PGW) → Mahajanapada/Maurya (Northern Black Polished Ware / NBPW)' },
+          { label: 'Chalcolithic & Megalithic', value: 'Chalcolithic: Ahar-Banas, Malwa, Jorwe (Daimabad bronze chariot) • Megalithic Iron Age: Adichanallur, Brahmagiri, Maski, Nagarjunakonda, Janampet (cists, dolmens, menhirs, BRW)' },
+          { label: 'Pottery Sequence (Exam Key)', value: 'Neolithic (coarse handmade) → Chalcolithic (OCP & Black-and-Red Ware) → Iron Age (BRW Megalithic in South; PGW in North) → Mahajanapada/Maurya (NBPW)' },
         ],
         personalities: ['Robert Bruce Foote (Father of Indian Prehistory)', 'V.S. Wakankar (Bhimbetka)'],
         visualBreakdown: {
-          title: 'Four Ages at a Glance',
+          title: 'Five Ages at a Glance',
           items: [
             { heading: 'Palaeolithic', detail: 'Core tools, handaxes, Quartzite Men; Kurnool, Bhimbetka, Sohan.', badge: 'Hunting' },
             { heading: 'Mesolithic', detail: 'Microliths, bow & arrow, early animal herding; Bagor, Adamgarh.', badge: 'Transition' },
             { heading: 'Neolithic', detail: 'Polished celts, wheel pottery, permanent villages; Mehrgarh, Burzahom.', badge: 'Farming' },
-            { heading: 'Chalcolithic', detail: 'Copper + stone, Black-and-Red ware, rural towns; Daimabad, Inamgaon.', badge: 'First Metal' },
+            { heading: 'Chalcolithic', detail: 'Copper + stone, painted pottery, rural chiefdoms; Daimabad, Inamgaon.', badge: 'First Metal' },
+            { heading: 'Megalithic (Iron Age)', detail: 'Stone-circle, dolmen & urn burials with Black-and-Red Ware; Adichanallur, Nagarjunakonda.', badge: 'South Iron' },
           ],
         },
       },
@@ -910,13 +921,14 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         ],
         story: {
           backdrop:
-            'After conquering Persia, Alexander entered NW India via the Khyber Pass in 326 BCE. Ambhi of Taxila surrendered, but Paurava ruler Porus (between Jhelum and Chenab) resisted.',
+            'Before Alexander, Achaemenid Persia (Cyrus II & Darius I, 516 BCE) annexed Gandhara & Sindh/Hindush as their 20th satrapy (paying 360 talents of gold — Behistun & Persepolis inscriptions), introducing Aramaic-derived Kharosthi script and bell-shaped pillar art. After conquering Persia, Alexander entered NW India via the Khyber Pass in 326 BCE; Ambhi of Taxila surrendered, while Paurava ruler Porus resisted.',
           whatHappened:
             'Using a stormy night crossing across the swollen Hydaspes (Jhelum), Alexander outflanked Porus’ 200 war elephants and infantry. Impressed by Porus’ bravery ("Treat me like a king"), Alexander restored his kingdom. Reaching the Beas (Hyphasis), exhausted Macedonian troops mutinied — fearing the mighty Nanda army ahead — forcing Alexander’s retreat.',
           whyItMatters:
-            'Though short-lived politically, it broke petty tribal kingdoms in NW India (making Mauryan unification easier), opened overland trade routes, and birthed later Gandhara art.',
+            'Though short-lived politically, Persian and Greek contact introduced Kharosthi script, punch-marked/die-struck coinage standards, bell-shaped capitals, and opened overland routes before Mauryan unification.',
         },
         keyFacts: [
+          { label: 'Before Alexander: Persian Rule (~550–330 BCE)', value: 'Cyrus II & Darius I (Behistun/Naqsh-e-Rustam inscriptions: "King of Kings") annexed Gandhara & Hindush (20th satrapy, 360 gold talents); brought Kharosthi script (right-to-left Aramaic) & Persian pillar capitals' },
           { label: 'Why This War Happened', value: 'After conquering Achaemenid Persia, Alexander demanded submission of Indus frontier rulers; Ambhi of Taxila surrendered (seeking help against rival Porus), while King Porus defended Paurava sovereignty on the Jhelum' },
           { label: 'Brought / Carried Back', value: 'Brought Macedonian phalanx tactics, Hellenistic coinage/art ideas & Greek settlements; took back naval/geographical accounts (Nearchus, Aristobulus) and Indian wisdom traditions' },
           { label: 'Battle River', value: 'Hydaspes = Jhelum (Vitasta); Turnback river = Hyphasis (Beas)' },
@@ -1167,8 +1179,8 @@ export const ANCIENT_SLICES: TimeSlice[] = [
             icon: 'crown',
             color: '#2563eb',
             sceneType: 'stupa',
-            detail: 'Main capital of Kushana Emperor Kanishka (78 CE), housing the monumental 400-ft Kanishka Stupa and the famous Kanishka Reliquary. Purushapura sat at the junction of the Silk Route and Uttarapatha, nurturing Greco-Buddhist Gandhara sculpture.',
-            facts: ['Primary Kushana capital (second was Mathura)', '4th Buddhist Council held nearby in Kashmir (Kundalavana)'],
+            detail: 'Main capital of Kushana Emperor Kanishka (78 CE), housing the monumental 400-ft Kanishka Stupa and the famous Kanishka Reliquary. Purushapura sat at the junction of the Silk Route and Uttarapatha, where Kushana kings adopted the imperial titles "Shaonanoshao" (King of Kings, Rabatak Inscription) and "Devaputra" (Son of Heaven).',
+            facts: ['Titles: Shaonanoshao ("King of Kings") & Devaputra ("Son of God")', '4th Buddhist Council held nearby in Kashmir (Kundalavana)'],
           },
           {
             id: 'mathura',
@@ -1272,10 +1284,11 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           whyItMatters:
             'Satavahanas acted as the cultural bridge between North and South India and forged Andhra’s earliest unified political and Buddhist heritage.',
           andhraAngle:
-            'Dhanyakataka (Amaravati), Bhattiprolu, and Nagarjunakonda flourished; Satavahana administrative terms Kataka & Skandhavara denote military-camp capitals, followed by the Ikshvakus of Vijayapuri (Vasisthiputra Chantamula, Virapurushadatta, Nagarjunakonda Maha Chaitya & University).',
+            'Dhanyakataka (Amaravati), Bhattiprolu, and Nagarjunakonda flourished; Satavahana administrative terms Kataka & Skandhavara denote military-camp capitals. Post-Satavahana Andhra was ruled by the Ikshvakus of Vijayapuri (Vasisthiputra Chantamula, Virapurushadatta — Nagarjunakonda Maha Chaitya), Brihatphalayanas (Jayavarman’s Kondamudi copper plates), Ananda Gotrikas (Damodaravarman’s Mattepad plates & Chejerla Kapoteshwara temple), and Salankayanas of Vengi (Hastivarman).',
         },
         keyFacts: [
-          { label: 'Satavahana Rulers & Texts', value: 'Simuka (founder), Hala (Gatha Saptasati), Gautamiputra Satakarni ("Ekabrahmana"), Yajna Sri • Gunadhya’s Brihatkatha (Paishachi Prakrit), Sarvavarma’s Katantra • Nanaghat & Nasik inscriptions • Katakas/Skandhavaras (military camps); Ikshvakus at Vijayapuri' },
+          { label: 'Satavahana Rulers & Texts', value: 'Simuka (founder), Hala (Gatha Saptasati), Gautamiputra Satakarni ("Ekabrahmana"), Yajna Sri • Gunadhya’s Brihatkatha (Paishachi Prakrit), Sarvavarma’s Katantra • Nanaghat & Nasik inscriptions • Katakas/Skandhavaras (military camps)' },
+          { label: 'Post-Satavahana AP Dynasties', value: 'Ikshvakus of Vijayapuri (Chantamula) → Brihatphalayanas (Jayavarman, Kondamudi plates) → Ananda Gotrikas (Damodaravarman, Mattepad plates, Chejerla apsidal temple) → Salankayanas (Vengi)' },
           { label: 'Sangam Dynasties & Society', value: 'Chera (Bow; Senguttuvan), Chola (Tiger; Karikala), Pandya (Fish; Nedunjeliyan); Vellalars (rich peasants), Arasar (ruling class), Kadaisiyar (labourers)' },
           { label: 'Sangam Literature & Tinai', value: 'Sangam literature: Tolkappiyam (grammar), Ettuthogai, Pattuppattu, Tirukkural, Silappadikaram, Manimekalai; 5 Tinai zones (Kurinji, Mullai, Marutam, Neytal, Palai)' },
         ],
@@ -1346,8 +1359,8 @@ export const ANCIENT_SLICES: TimeSlice[] = [
             icon: 'scroll',
             color: '#ca8a04',
             sceneType: 'edict',
-            detail: 'On the very same Chunar sandstone pillar inscribed by Ashoka (earlier at Kaushambi), Samudragupta’s court poet Harisena composed the Sanskrit Prayag Prashasti in Champu Kavya style — detailing Samudragupta’s victories across Aryavarta, Dakshinapatha, and frontier states (later Jahangir also added an inscription!).',
-            facts: ['Composed by Harisena in Sanskrit (Brahmi script)', 'Lists 9 Aryavarta kings + 12 Dakshinapatha kings'],
+            detail: 'On the very same Chunar sandstone pillar inscribed by Ashoka (earlier at Kaushambi), Samudragupta’s court poet Harisena composed the Sanskrit Prayag Prashasti in Champu Kavya style — acclaiming him as "Maharajadhiraja" (Great King of Kings) and detailing his victories across Aryavarta, Dakshinapatha, and frontier states (later Jahangir also added an inscription!).',
+            facts: ['Royal Title: Maharajadhiraja ("Great King of Kings") + Kaviraja', 'Composed by Harisena in Sanskrit (Brahmi); lists 9 Aryavarta + 12 Dakshinapatha kings'],
           },
           {
             id: 'mehrauli',
@@ -1624,20 +1637,32 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           winner: 'treaty',
           outcomeTag: 'Pratiharas hold Kanauj longest, but all 3 exhaust themselves',
         },
+        markers: [
+          {
+            id: 'kashmir-karkota',
+            label: 'Martand / Kashmir (Karkotas & Kalhana)',
+            sublabel: 'Lalitaditya, Avantivarman, Queen Didda & Rajatarangini',
+            point: { lon: 74.9, lat: 33.9 },
+            icon: 'temple',
+            color: '#0369a1',
+            detail: 'While Kanauj burned in the Tripartite Struggle, Kashmir flourished under the Karkota dynasty (Lalitaditya Muktapida built the monumental Martand Sun Temple and briefly checked Yashovarman of Kanauj), the Utpala dynasty (Avantivarman’s irrigation engineer Suyya), and Lohara ruler Queen Didda. In 1148–50 CE, Kalhana wrote Rajatarangini ("River of Kings") — India’s earliest systematic historical chronicle.',
+            facts: ['Karkota Peak: Lalitaditya Muktapida (Martand Sun Temple)', 'Kalhana’s Rajatarangini (1148 CE) = India’s first true chronological history (Sanskrit)'],
+          },
+        ],
         story: {
           backdrop:
-            'Following Harsha’s death, Kanauj became the symbol of North Indian sovereignty — sparking a two-century three-way struggle.',
+            'Following Harsha’s death, Kanauj became the symbol of North Indian sovereignty — sparking a two-century three-way struggle alongside rising regional powers in Kashmir and Bengal.',
           whatHappened:
-            'The Gurjara-Pratiharas (Nagabhata I, Mihira Bhoja — held off Arab expansion east of Sindh), the Palas of Bengal (Gopala, Dharmapala — founded Vikramashila University and maintained Buddhist links with the Shailendra dynasty of SE Asia), and the Deccan’s Rashtrakutas (founder Dantidurga who performed Hiranya-garbha; Dhruva, Govinda III, Amoghavarsha, Krishna I of Kailasa Ellora, Krishna III who defeated Cholas at Takkolam 949 CE) repeatedly invaded Kanauj. Eventually the Pratiharas broke up into Rajput clans (Chauhans, Paramaras, Chandelas of Khajuraho, Solankis).',
+            'The Gurjara-Pratiharas (Nagabhata I, Mihira Bhoja — held off Arab expansion east of Sindh), the Palas of Bengal (Gopala, Dharmapala — founded Vikramashila University and maintained Buddhist links with SE Asia; later succeeded by the Senas — Vijayasena, Ballala Sena & Lakshmana Sena, patron of Jayadeva’s Gita Govinda), and the Deccan’s Rashtrakutas (Dantidurga, Dhruva, Govinda III, Amoghavarsha, Krishna I of Kailasa Ellora, Krishna III) repeatedly invaded Kanauj. In Kashmir, Karkota king Lalitaditya built Martand Sun Temple and Kalhana later chronicled Kashmir in Rajatarangini (1148 CE).',
           whyItMatters:
-            'The exhaustion of all three powers fragmented North India into smaller Rajput states right before Ghaznavid and Ghurid invasions.',
+            'The exhaustion of all three powers fragmented North India into smaller Rajput clans (Chauhans, Paramaras of Bhoja, Chandelas, Solankis) right before Ghaznavid and Ghurid invasions.',
         },
         keyFacts: [
           { label: 'Why This War Happened', value: 'Kanauj (Harsha’s former seat) held top imperial prestige and Ganga river-trade control; Palas, Pratiharas & Rashtrakutas fought 200 years to install puppet rulers and claim chakravartin status' },
-          { label: 'Three Powers & SE Asia', value: 'Palas (Gopala, Dharmapala — Vikramashila; Buddhist ties with Shailendra kings of SE Asia) • Pratiharas (Nagabhata I, Mihira Bhoja) • Rashtrakutas (Dantidurga, Krishna I, Amoghavarsha — Kavirajamarga, Krishna III)' },
+          { label: 'Three Powers, Senas & Kashmir', value: 'Palas (Gopala, Dharmapala — Vikramashila) → Senas (Lakshmana Sena, Jayadeva’s Gita Govinda) • Pratiharas (Mihira Bhoja) • Rashtrakutas (Dantidurga, Krishna I, Amoghavarsha) • Kashmir: Karkota Lalitaditya (Martand), Queen Didda, Kalhana’s Rajatarangini' },
           { label: 'Rajput Monuments', value: 'Khajuraho Temples (Chandelas), Modhera Sun Temple & Dilwara Jain Temples (Solankis), Konark/Jagannath (Eastern Gangas)' },
         ],
-        personalities: ['Dharmapala', 'Mihira Bhoja', 'Amoghavarsha', 'Krishna I (Ellora Kailasa)'],
+        personalities: ['Dharmapala', 'Mihira Bhoja', 'Amoghavarsha', 'Lalitaditya & Kalhana', 'Jayadeva'],
       },
       {
         id: 'pallava-chalukya-vengi',
@@ -1678,6 +1703,16 @@ export const ANCIENT_SLICES: TimeSlice[] = [
             detail: 'Established in 624 CE when Pulakeshin II appointed his brother Kubja Vishnuvardhana over Coastal Andhra, the Eastern Chalukyas ruled from Vengi and Rajahmundry for over 400 years — shielding Andhra from Rashtrakutas, building Draksharama & Chalukya Bhimavaram temples, and launching Telugu classical poetry under Rajaraja Narendra.',
             facts: ['Kubja Vishnuvardhana (624 CE) founded Eastern Chalukyas', 'Rajaraja Narendra commissioned Adikavi Nannaya’s Andhra Mahabharatamu (11th c.)'],
           },
+          {
+            id: 'kalamalla-renati',
+            label: 'Kalamalla & Undavalli (AP)',
+            sublabel: 'Oldest Telugu Inscription (575 CE) & Rock-Cut Caves',
+            point: { lon: 78.6, lat: 14.8 },
+            icon: 'scroll',
+            color: '#b45309',
+            detail: 'In Kadapa district, Renati Chola king Dhananjaya’s Kalamalla Inscription (~575 CE, alongside Erragudipadu) is the earliest surviving inscription composed in the Telugu language! Slightly earlier, the Vishnukundinas (and early Pallavas) carved the four-storey monolithic Undavalli Caves (Anantasayana Vishnu) and Mogalarajapuram Caves near Vijayawada.',
+            facts: ['Kalamalla (575 CE, Dhananjaya — Renati Cholas) = oldest known Telugu inscription', 'Undavalli & Mogalarajapuram Caves (Guntur/Vijayawada) = Vishnukundina rock-cut architecture'],
+          },
         ],
         story: {
           backdrop:
@@ -1692,7 +1727,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         keyFacts: [
           { label: 'Why This War Happened', value: 'Centuries-long rivalry for fertile Krishna–Tungabhadra Doab & Vengi revenues: Pulakeshin II invaded Kanchi first; Narasimhavarman I retaliated to avenge his father and captured Vatapi (642 CE)' },
           { label: 'Pallava & Chalukya Rulers', value: 'Pallavas: Simhavishnu (founder), Sivaskandavarman (Prakrit; Manchikallu/Maidavolu), Vishnugopa, Mahendravarman I, Narasimhavarman I (greatest), Nandivarman II, Aparajitavarman (last) • Badami: Pulakeshin I (founder) → Pulakeshin II (greatest)' },
-          { label: 'AP Milestones & Literature', value: 'Vishnukundinas (Madhavavarman IV Janasraya, Denduluru) → Eastern Chalukyas (Kubja Vishnuvardhana, Nedumba Vasati, Vipparla inscription) → Rajaraja Narendra, Nandampudi grant (Narayana Bhatta) & Adikavi Nannaya' },
+          { label: 'AP Milestones & Literature', value: 'Vishnukundinas (Madhavavarman IV Janasraya, Denduluru; Undavalli & Mogalarajapuram caves) → Renati Cholas (Kalamalla 575 CE & Erragudipadu earliest Telugu inscriptions) → Eastern Chalukyas (Kubja Vishnuvardhana, Nedumba Vasati, Vipparla inscription) → Rajaraja Narendra, Nandampudi grant (Narayana Bhatta) & Adikavi Nannaya' },
         ],
         personalities: ['Pulakeshin II', 'Narasimhavarman I', 'Kubja Vishnuvardhana', 'Nannaya Bhattaraka'],
       },
