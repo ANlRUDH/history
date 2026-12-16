@@ -1261,7 +1261,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
             point: { lon: 78.1, lat: 9.9 },
             icon: 'scroll',
             color: '#059669',
-            detail: 'Capital of the Pandyas on the Vaigai River and legendary seat of the Tamil Sangam literary academies (Muchchangam). Famous for pearls, Roman trade, and Nedunjeliyan’s court where Kannagi’s story unfolds in Silappadikaram.',
+            detail: 'Capital of the Pandyas on the Vaigai River and legendary seat of the Tamil Sangam literary academies (Muchchangam), home to the famed Meenakshi Amman Temple (Kulasekhara Pandya / Nayaka expansions). Famous for pearls, Roman trade, and Nedunjeliyan’s court where Kannagi’s story unfolds in Silappadikaram.',
             facts: ['Pandya emblem: Carp/Fish; Roman coins & pearls praised by Megasthenes & Pliny', '3 Sangams produced Ettuthogai, Pattuppattu & Tolkappiyam'],
           },
           {

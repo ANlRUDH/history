@@ -861,8 +861,8 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
             icon: 'temple',
             color: '#059669',
             sceneType: 'tajmahal',
-            detail: 'Twin architectural capitals of Shah Jahan: Agra’s white Makrana-marble Taj Mahal (architect Ustad Ahmad Lahori, Pietra Dura floral inlay, Chahar Bagh garden) and Moti Masjid; and Delhi’s Shahjahanabad (Red Fort & Jama Masjid, 1638–48).',
-            facts: ['Taj Mahal built 1632–53 in memory of Mumtaz Mahal', 'Red Fort & Jama Masjid built at Shahjahanabad (Old Delhi)'],
+            detail: 'Twin architectural capitals of Shah Jahan: Agra’s white Makrana-marble Taj Mahal (architect Ustad Ahmad Lahori / Lahauri, Pietra Dura floral inlay, Chahar Bagh garden) and Moti Masjid; and Delhi’s Shahjahanabad (Red Fort & Jama Masjid, 1638–48).',
+            facts: ['Taj Mahal built 1632–1653 (completed 1653) in memory of Mumtaz Mahal', 'Red Fort & Jama Masjid built at Shahjahanabad (Old Delhi)'],
           },
           {
             id: 'golconda-1687',
