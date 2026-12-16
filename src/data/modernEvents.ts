@@ -97,8 +97,8 @@ export const MODERN_SLICES: TimeSlice[] = [
             point: { lon: 81.1, lat: 16.2 },
             icon: 'fort',
             color: '#ea580c',
-            detail: 'Machilipatnam (Masulipatnam) in Krishna district (AP) was Golconda’s chief port, famous for Kalamkari textiles — hosting the FIRST Dutch factory (1605) and FIRST English factory on the Bay of Bengal (1611, Captain Hippon). Nearby Pulicat (1610) was early Dutch Coromandel HQ (minting Gold Pagodas).',
-            facts: ['1605: 1st Dutch factory at Masulipatnam', '1611: 1st English factory on East Coast at Masulipatnam'],
+            detail: 'Machilipatnam (Masulipatnam) in Krishna district (AP) was Golconda’s chief port, famous for Kalamkari textiles — hosting the FIRST Dutch factory (1605) and FIRST English factory on the Bay of Bengal (1611, Captain Hippon). Along coastal Andhra, Pulicat (1610, Fort Geldria, minting Gold Pagodas) and Bheemili (Bheemunipatnam, 1628) were major Dutch settlements.',
+            facts: ['1605: 1st Dutch factory at Masulipatnam; Pulicat (1610) & Bheemili (Bheemunipatnam) were key AP Dutch settlements', '1611: 1st English factory on East Coast at Masulipatnam'],
           },
           {
             id: 'madras-1639',
@@ -447,11 +447,11 @@ export const MODERN_SLICES: TimeSlice[] = [
           whyItMatters:
             'Combined with tariff-free British factory imports, these systems triggered commercialized agriculture, rural indebtedness, famines, and the "Drain of Wealth".',
           andhraAngle:
-            'Northern Circars had Zamindari (Permanent Settlement — revenue from zamindars called Peshcush, while Moturpha was a non-agricultural artisan/profession tax, not salt tax), while Rayalaseema (Ceded Districts) was the laboratory where Thomas Munro perfected Ryotwari — Arthur Cotton later built the Godavari & Krishna anicuts to rescue coastal deltas from famine.',
+            'Northern Circars had Zamindari (Permanent Settlement — revenue from zamindars called Peshcush, while Moturpha was a non-agricultural artisan/profession tax, not salt tax), while Rayalaseema (Ceded Districts) was the laboratory where Thomas Munro perfected Ryotwari — Arthur Cotton later built the Godavari & Krishna anicuts to rescue coastal deltas from famine. In early Company AP, Colin Mackenzie (1st Surveyor General) surveyed Amaravati Stupa and collected local Kaifiyats (village chronicles / Dandakaviles), while C.P. Brown revived Telugu letters (1st Telugu-English dictionary & Vemana poems).',
         },
         keyFacts: [
           { label: 'Why Maratha Wars Happened', value: '1st War: Raghunathrao sought British help via Treaty of Surat (1775) for Peshwa throne • 2nd War: Peshwa Bajirao II signed Subsidiary Alliance (Bassein 1802) offending Scindia & Bhonsle • 3rd War: British Pindari sweep & Maratha bid to shed British control' },
-          { label: 'Land Systems & EIC Taxes', value: 'Zamindari/Permanent (1793, Cornwallis, 19%) • Ryotwari (1820, Munro/Read, 51%) • Mahalwari (1822, Holt Mackenzie, 30%) • Peshcush (zamindar tribute) vs Moturpha (profession tax)' },
+          { label: 'Land Systems, EIC Taxes & AP Chroniclers', value: 'Zamindari/Permanent (1793, Cornwallis, 19%) • Ryotwari (1820, Munro/Read, 51%) • Mahalwari (1822, Holt Mackenzie, 30%) • Peshcush (zamindar tribute) vs Moturpha (profession tax) • Colin Mackenzie (Kaifiyats, Amaravati survey) & C.P. Brown (Telugu dictionary, Vemana MSS)' },
           { label: '3 Maratha Wars & Treaties', value: '1st (Wadgaon 1779, Salbai 1782) • 2nd (Bassein 1802, Assaye) • 3rd (1817–18, Treaty of Mandasor with Holkar, Bajirao II to Bithur)' },
         ],
         personalities: ['Nana Phadnavis', 'Mahadji Scindia', 'Lord Cornwallis', 'Thomas Munro', 'Holt Mackenzie'],
@@ -933,7 +933,7 @@ export const MODERN_SLICES: TimeSlice[] = [
             color: '#1d4ed8',
             sceneType: 'edict',
             detail: 'From Lord Canning’s 1861 Imperial Legislative Council (3 non-official Indians: Raja of Benaras, Maharaja of Patiala, Sir Dinkar Rao) to New Delhi’s Central Legislative Assembly (1921, under 1919 Act — first elected speaker Vithalbhai Patel, 1925) and Constituent Assembly (1946).',
-            facts: ['1911 Delhi Durbar shifted Imperial Capital from Calcutta to New Delhi (inaugurated 1931)', 'Vithalbhai Patel = 1st Indian elected Speaker (1925)'],
+            facts: ['1911 Delhi Durbar shifted Imperial Capital from Calcutta to New Delhi (designed by Edwin Lutyens & Herbert Baker, India Gate; inaugurated 1931)', 'Vithalbhai Patel = 1st Indian elected Speaker (1925)'],
           },
         ],
         story: {
@@ -1054,7 +1054,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Organisations & Books', value: 'Brahmo Samaj (1828, Roy) • Paramhans Mandali (1849, Bombay) • Radhasoami Satsang (1861, Shiv Dayal Khatri) • Prarthana Samaj (1867, Atmaram Pandurang) • Satyashodhak (1873, Phule, Gulamgiri) • Arya Samaj (1875) • Deva Samaj (1887, Shiv Narayan Agnihotri) • Indian National Social Conference (1887, Ranade) • Servants of India (1905, Gopal Krishna Gokhale) • Indian Society of Oriental Art (1907, Abanindranath Tagore)' },
-          { label: 'AP Reformers & Poets', value: 'Kandukuri Veeresalingam, Gurajada Apparao, Raghupati Venkataratnam Naidu, Gidugu Ramamurthy, Tripuraneni Ramaswamy Chowdary, Gurram Jashuva (Gabbilam; Poet of the Millennium), Rayaprolu Subbarao ("Abhinava Nannaya")' },
+          { label: 'AP, Madras & Dalit Reformers / Literature', value: 'Kandukuri Veeresalingam, Gurajada Apparao, Raghupati Venkataratnam Naidu, Gidugu Ramamurthy, Tripuraneni Ramaswamy Chowdary, Unnava Lakshminarayana (Malapalli), Sri Sri (Mahaprasthanam), Gurram Jashuva (Gabbilam; Poet of the Millennium), Rayaprolu Subbarao ("Abhinava Nannaya") • Madras Justice Party 1st CM: Subbarayalu Reddiar (1920) • Hyderabad Urdu daily: Rayyat (M. Narsinga Rao) • Marathi Dalit autobiography: Daya Pawar’s Baluta' },
         ],
         personalities: ['Jyotiba Phule', 'Dayananda Saraswati', 'Sir Syed Ahmad Khan', 'Swami Vivekananda', 'Kandukuri Veeresalingam', 'Narayana Guru', 'Periyar'],
         visualBreakdown: {
@@ -1187,7 +1187,7 @@ export const MODERN_SLICES: TimeSlice[] = [
             icon: 'congress',
             color: '#ea580c',
             detail: 'Curzon split Bengal on Oct 16, 1905 (observed as Day of Mourning, Rakhi Bandhan, and Swadeshi Boycott). In 1906, Calcutta INC (Dadabhai Naoroji) declared "Swaraj" as goal for the first time, while Nawab Salimullah & Aga Khan founded the All-India Muslim League at Dhaka (Dec 30, 1906).',
-            facts: ['Oct 16, 1905: Partition of Bengal; Amar Sonar Bangla by Tagore', 'Dec 1906: All-India Muslim League founded at Dhaka'],
+            facts: ['Oct 16, 1905: Partition of Bengal; Amar Sonar Bangla by Rabindranath Tagore (founder of Shantiniketan / Visva-Bharati)', 'Dec 1906: All-India Muslim League founded at Dhaka'],
           },
           {
             id: 'inc-1907',
@@ -1582,7 +1582,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Labour Milestones', value: 'Bombay Mill Hands Assoc. (N.M. Lokhande, 1890) • Ahmedabad Textile Labour (Gandhi, 1918) • AITUC (1920, Lala Lajpat Rai)' },
-          { label: 'Women Pioneers', value: 'Kadambini Ganguly (1890 INC speaker) • Annie Besant (1917) • Sarojini Naidu (1925) • Nellie Sengupta (1933)' },
+          { label: 'Women Pioneers', value: 'Kadambini Ganguly (1890 INC speaker) • Annie Besant (1917) • Sarojini Naidu (1925) • Nellie Sengupta (1933) • Sarala Ben (Catherine Mary Heilman, Gandhi’s disciple in Kumaon)' },
         ],
         personalities: ['Bhikaji Cama', 'Sarojini Naidu', 'Kamaladevi Chattopadhyay', 'Durgabai Deshmukh', 'Lala Lajpat Rai', 'Jayaprakash Narayan', 'M.N. Roy'],
       },

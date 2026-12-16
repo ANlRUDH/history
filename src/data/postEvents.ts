@@ -301,8 +301,8 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
             point: { lon: 80.9, lat: 16.2 },
             icon: 'temple',
             color: '#be123c',
-            detail: 'Kuchipudi (Krishna dist., AP) was systematized by Siddhendra Yogi (Bhama Kalapam) and revived globally by Vedantam Lakshmi Narayana Sastry & Vempati Chinna Satyam (famous brass-plate Tarangam!). Andhra’s signature crafts include Srikalahasti (freehand kalam) vs Machilipatnam (block-printed) Kalamkari, Kondapalli wooden toys (Tella Poniki wood), Etikoppaka lacquerware, Lepakshi murals, and Perini Shivatandavam / Dhimsa folk dances.',
-            facts: ['Kuchipudi: Siddhendra Yogi (Bhama Kalapam) & Vempati Chinna Satyam', 'AP GI Crafts: Srikalahasti & Machilipatnam Kalamkari, Kondapalli & Etikoppaka toys'],
+            detail: 'Kuchipudi (Krishna dist., AP) was systematized by Siddhendra Yogi (Bhama Kalapam) and revived globally by Vedantam Lakshmi Narayana Sastry, Vempati Chinna Satyam & Mallika Sarabhai (famous brass-plate Tarangam!). Andhra’s signature performing & visual arts include Burra Katha (3-person ballad popularized by Padma Shri Sheikh Nazar), Tholu Bommalata (traditional leather shadow puppetry), Srikalahasti (freehand kalam) vs Machilipatnam (block-printed) Kalamkari, Kondapalli wooden toys (Tella Poniki wood), Etikoppaka lacquerware, Lepakshi murals, and Perini Shivatandavam / Dhimsa folk dances.',
+            facts: ['Kuchipudi: Siddhendra Yogi (Bhama Kalapam) & Vempati Chinna Satyam • Folk stage: Burra Katha (Nazar) & Tholu Bommalata (leather puppetry)', 'AP GI Crafts: Srikalahasti & Machilipatnam Kalamkari, Kondapalli & Etikoppaka toys'],
           },
           {
             id: 'classical-dances-music',
@@ -311,8 +311,8 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
             point: { lon: 79.1, lat: 10.8 },
             icon: 'scroll',
             color: '#9333ea',
-            detail: 'Sangeet Natak Akademi (est. 1953) recognizes 8 Classical Dances: Bharatanatyam (TN — Rukmini Devi Arundale, Yamini Krishnamurthy), Kathak (N. India — Birju Maharaj), Kathakali & Mohiniyattam (Kerala — Kalamandalam), Kuchipudi (AP), Odissi (Odisha — Kelucharan Mohapatra), Manipuri (Manipur — Jhaveri Sisters), and Sattriya (Assam — Srimanta Sankardeva). Music divides into Carnatic (Trinity of Tiruvarur: Tyagaraja, Muthuswami Dikshitar, Syama Sastri; M.S. Subbulakshmi) and Hindustani (Tansen, Dhrupad/Khayal; Ravi Shankar, Bismillah Khan, Zakir Hussain, Hariprasad Chaurasia, Shivkumar Sharma).',
-            facts: ['8 Classical Dances: Bharatanatyam, Kathak, Kathakali, Mohiniyattam, Kuchipudi, Odissi, Manipuri, Sattriya (Chhau is 9th Ministry folk/semi-classical)', 'Carnatic Trinity: Tyagaraja, Muthuswami Dikshitar, Syama Sastri (all 3 born in Tiruvarur!)'],
+            detail: 'Sangeet Natak Akademi (est. 1953) recognizes 8 Classical Dances: Bharatanatyam (TN — Rukmini Devi Arundale, Yamini Krishnamurthy), Kathak (N. India — Birju Maharaj), Kathakali & Mohiniyattam (Kerala — Kalamandalam), Kuchipudi (AP — Mallika Sarabhai), Odissi (Odisha — Kelucharan Mohapatra), Manipuri (Manipur — Jhaveri Sisters), and Sattriya (Assam — Srimanta Sankardeva). Music divides into Carnatic (Trinity of Tiruvarur: Tyagaraja, Muthuswami Dikshitar, Syama Sastri; M.S. Subbulakshmi; Veena: Emani Sankara Sastry; Violin: Dr. N. Rajam, Ganesh & Kumaresh, Lalita & Nandini; Flute: T.R. Mahalingam; Mridangam: Ramnad V. Raghavan) and Hindustani (Maihar Gharana — Allauddin Khan, Sitar Ravi Shankar, Sarod Ali Akbar Khan, Surbahar Annapurna Devi; Sarangi: Pt. Ram Narayan & Bundu Khan; Ghazal: Jagjit Singh; Bismillah Khan, Zakir Hussain, Shivkumar Sharma; folk Magudi wind instrument).',
+            facts: ['8 Classical Dances: Bharatanatyam, Kathak, Kathakali, Mohiniyattam, Kuchipudi, Odissi, Manipuri, Sattriya (Chhau is 9th Ministry folk/semi-classical)', 'Strings & Wind: Sarangi (Pt. Ram Narayan, Bundu Khan), Surbahar (Annapurna Devi), Violin (N. Rajam, Ganesh-Kumaresh, Lalita-Nandini), Veena (Emani Sankara Sastry), Flute (T.R. Mahalingam), Mridangam (Ramnad V. Raghavan), Magudi (reed wind)'],
           },
           {
             id: 'folk-paintings-unesco',
@@ -321,8 +321,8 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
             point: { lon: 85.9, lat: 26.3 },
             icon: 'temple',
             color: '#d97706',
-            detail: 'Key folk/traditional paintings: Madhubani/Mithila (Bihar), Warli (Maharashtra tribal stick art), Pattachitra (Odisha/Bengal), Kalighat (Kolkata), Tanjore (gold-foil, TN), Kalamkari (AP), Phad (Rajasthan) & Gond (MP). Key state folk dances: Yakshagana (Karnataka), Lavani (Maharashtra), Garba/Dandiya (Gujarat), Bihu (Assam), Rouf (J&K), Kalbelia/Ghoomar (Rajasthan), Chhau (Odisha/Jharkhand/WB), Bhangra/Giddha (Punjab). Landmark UNESCO Cultural Sites include Ajanta, Ellora, Hampi, Pattadakal, Khajuraho, Konark, Ramappa (Telangana), Hoysala Sacred Ensembles & Moidams (Assam).',
-            facts: ['Paintings: Madhubani (Bihar), Warli (Maharashtra), Pattachitra (Odisha), Tanjore (TN), Kalamkari (AP)', 'Instruments: Sitar (Ravi Shankar), Shehnai (Bismillah Khan), Tabla (Zakir Hussain), Flute (Hariprasad Chaurasia), Santoor (Shivkumar Sharma)'],
+            detail: 'Key folk/traditional paintings: Madhubani/Mithila (Bihar), Warli (Maharashtra tribal stick art), Pattachitra (Odisha/Bengal), Kalighat (Kolkata), Tanjore (gold-foil, TN), Kalamkari (AP), Phad (Rajasthan) & Gond (MP). Key state folk dances, storytelling & martial arts: Pandavani (Chhattisgarh Mahabharata ballad by Teejan Bai with Tambura/Ektara), Yakshagana (Karnataka), Lavani (Maharashtra), Garba/Dandiya (Gujarat), Bihu (Assam), Rouf (J&K), Koshan (Ladakh), Kalbelia/Ghoomar (Rajasthan), Fugdi & Mando (Goa), Dhamal (Haryana), Solung & Ponung (Adi tribe, Arunachal Pradesh), Solakia (Mizoram), Baiga dances (Arjun Singh Dhurve, MP), Chhau (OD/JH/WB), Thang-Ta & Sarit Sarak (Manipur martial arts), Kalaripayattu (Kerala martial art). Calendar festivals: Ugadi (Chaitra), Diwali (Kartika), Holi (Phalguna), Lohri (Punjab winter harvest). Landmark UNESCO & temple sites include Ajanta, Ellora, Hampi, Dilwara (Mt. Abu, dedicated to 1st Tirthankara Adinath), Konark, Ramappa & Hoysala temples.',
+            facts: ['Folk & Martial Arts: Pandavani (Teejan Bai, Tambura/Ektara), Thang-Ta & Sarit Sarak (Manipur), Kalaripayattu (Kerala), Fugdi/Mando (Goa), Dhamal (HR), Solung/Ponung (Adi, Arunachal), Baiga (Arjun Singh Dhurve), Koshan (Ladakh), Solakia (Mizoram)', 'Festivals & Months: Ugadi (Chaitra) • Diwali (Kartika) • Holi (Phalguna) • Lohri (Punjab) • Dilwara Jain Temple (Adinath)'],
           },
         ],
         story: {
@@ -333,12 +333,12 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
           whyItMatters:
             'Directly covers the highest-repeat Static GK & Culture questions in SSC CGL Tier-I/II alongside APPSC AP Art, Dance & Handicraft syllabus.',
           andhraAngle:
-            'Andhra & Telangana Art Highlights: Kuchipudi (Siddhendra Yogi, Vempati Chinna Satyam), Srikalahasti & Machilipatnam Kalamkari, Kondapalli & Etikoppaka wooden toys, Lepakshi murals, Ramappa Temple (Kakatiya UNESCO site), Tyagaraja & Annamacharya compositions, and Dhimsa / Perini Shivatandavam folk dances.',
+            'Andhra & Telangana Art Highlights: Kuchipudi (Siddhendra Yogi, Vempati Chinna Satyam, Mallika Sarabhai), Burra Katha (Nazar), Tholu Bommalata (leather shadow puppetry), Srikalahasti & Machilipatnam Kalamkari, Kondapalli & Etikoppaka wooden toys, Lepakshi murals, Ramappa Temple (Kakatiya UNESCO site), Tyagaraja & Annamacharya compositions, and Dhimsa / Perini Shivatandavam folk dances.',
         },
         keyFacts: [
-          { label: '8 Classical Dances & Exponents', value: 'Bharatanatyam (TN: Rukmini Devi, Balasaraswati) • Kathak (UP/N: Birju Maharaj, Sitara Devi) • Kuchipudi (AP: Vempati Chinna Satyam, Yamini Krishnamurthy) • Odissi (Odisha: Kelucharan Mohapatra, Sonal Mansingh) • Kathakali (Kerala: Kalamandalam Gopi) • Mohiniyattam (Kerala: Kalamandalam Kalyanikutty) • Manipuri (Jhaveri Sisters) • Sattriya (Assam: Sankardeva)' },
-          { label: 'Music & Instruments', value: 'Sitar (Pt. Ravi Shankar, Vilayat Khan) • Shehnai (Ustad Bismillah Khan) • Tabla (Ustad Alla Rakha, Zakir Hussain) • Sarod (Amjad Ali Khan) • Flute (Hariprasad Chaurasia) • Santoor (Shivkumar Sharma) • Carnatic Vocal (M.S. Subbulakshmi, Balamuralikrishna)' },
-          { label: 'Folk Dances & Paintings', value: 'Folk: Yakshagana (KA), Lavani (MH), Garba (GJ), Bihu (AS), Rouf (JK), Kalbelia (RJ), Chhau (OD/JH/WB), Dhimsa (AP) • Paintings: Madhubani (BR), Warli (MH), Pattachitra (OD), Tanjore (TN), Phad (RJ), Kalamkari (AP)' },
+          { label: '8 Classical Dances & Exponents', value: 'Bharatanatyam (TN: Rukmini Devi, Balasaraswati) • Kathak (UP/N: Birju Maharaj, Sitara Devi) • Kuchipudi (AP: Vempati Chinna Satyam, Yamini Krishnamurthy, Mallika Sarabhai) • Odissi (Odisha: Kelucharan Mohapatra, Sonal Mansingh) • Kathakali (Kerala: Kalamandalam Gopi) • Mohiniyattam (Kerala: Kalamandalam Kalyanikutty) • Manipuri (Jhaveri Sisters) • Sattriya (Assam: Sankardeva)' },
+          { label: 'Music, Gharanas & Instruments', value: 'Maihar Gharana (Allauddin Khan, Sitar: Pt. Ravi Shankar, Surbahar: Annapurna Devi, Sarod: Ali Akbar Khan) • Sarangi (Pt. Ram Narayan, Bundu Khan) • Violin (Dr. N. Rajam, Ganesh & Kumaresh, Lalita & Nandini) • Veena (Emani Sankara Sastry) • Flute (Hariprasad Chaurasia, T.R. Mahalingam) • Mridangam (Ramnad V. Raghavan) • Shehnai (Bismillah Khan) • Tabla (Zakir Hussain) • Santoor (Shivkumar Sharma) • Wind: Magudi • Ghazal: Jagjit Singh • Carnatic: M.S. Subbulakshmi' },
+          { label: 'Folk Dances, Martial Arts & Calendar', value: 'Folk: Pandavani (Tambura/Ektara), Fugdi & Mando (Goa), Dhamal (Haryana), Solung & Ponung (Adi, Arunachal), Baiga (Arjun Singh Dhurve), Koshan (Ladakh), Solakia (Mizoram), Yakshagana (KA), Lavani (MH), Chhau (OD/JH/WB), Burra Katha & Tholu Bommalata (AP) • Martial: Thang-Ta & Sarit Sarak (Manipur), Kalaripayattu (Kerala) • Months: Ugadi (Chaitra), Diwali (Kartika), Holi (Phalguna), Lohri (Punjab)' },
         ],
         personalities: ['Siddhendra Yogi', 'Vempati Chinna Satyam', 'Rukmini Devi Arundale', 'Pt. Birju Maharaj', 'Tyagaraja', 'Ustad Bismillah Khan', 'Pt. Ravi Shankar'],
         visualBreakdown: {
@@ -346,8 +346,8 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
           items: [
             { heading: '8 Classical Dances', detail: 'Bharatanatyam, Kathak, Kuchipudi, Odissi, Kathakali, Mohiniyattam, Manipuri, Sattriya.', badge: 'SNA 1953' },
             { heading: 'Carnatic vs Hindustani', detail: 'Carnatic: Purandara Dasa + Trinity (Tyagaraja, Dikshitar, Syama Sastri); Hindustani: Amir Khusrau, Tansen, Gharanas.', badge: 'Music' },
-            { heading: 'Regional Paintings', detail: 'Madhubani (Bihar), Warli (MH), Pattachitra (Odisha), Phad (RJ), Tanjore (TN), Kalamkari (AP).', badge: 'Art' },
-            { heading: 'AP Crafts & Folk', detail: 'Kondapalli & Etikoppaka toys, Kalamkari, Lepakshi murals, Kuchipudi, Dhimsa & Perini dances.', badge: 'AP / TG' },
+            { heading: 'Folk, Martial & Calendar', detail: 'Pandavani, Fugdi/Mando, Dhamal, Solung/Ponung, Baiga, Koshan, Solakia; Thang-Ta, Sarit Sarak, Kalaripayattu; Chaitra/Kartika/Phalguna.', badge: 'Folk' },
+            { heading: 'AP Crafts & Performing Arts', detail: 'Burra Katha, Tholu Bommalata, Kondapalli & Etikoppaka toys, Kalamkari, Kuchipudi, Dhimsa & Perini.', badge: 'AP / TG' },
           ],
         },
       },

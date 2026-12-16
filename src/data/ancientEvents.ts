@@ -373,7 +373,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         keyFacts: [
           { label: 'Why Dasarajna Happened', value: 'Bharata king Sudas dismissed chief priest Vishwamitra in favour of Vashishtha; Vishwamitra united a 10-tribe Puru coalition to dispute cattle-grazing & River Parushni water control' },
           { label: 'Brought to India', value: 'Domesticated warhorses, spoked-wheel Ratha chariots, Indo-Aryan Sanskrit, Yajna fire/Soma rituals & bronze weapons (later Shyama Ayas iron)' },
-          { label: 'Core Texts & Rivers', value: 'Rig Veda (Shakala shakha, 10 Mandalas, 1028 hymns; Gayatri Mantra in Mandala 3); Sapta Sindhu rivers: Vitasta (Jhelum), Askini (Chenab), Parushni (Ravi), Vipasa (Beas), Shutudri (Sutlej)' },
+          { label: 'Core Texts & Rivers', value: '4 Vedas: Rigveda (Suktas/hymns, Purusha Sukta, Gomat/cattle, Shakala shakha, 10 Mandalas, Gayatri Mantra), Samaveda (chants & melodies), Yajurveda (sacrificial rituals & prose), Atharvaveda (charms, spells & medicine) • Sapta Sindhu: Vitasta (Jhelum), Askini (Chenab), Parushni (Ravi), Vipasa (Beas), Shutudri (Sutlej)' },
           { label: 'Boghazkoi Inscription', value: '1400 BCE Mitanni clay tablet (Anatolia/Syria) invoking Rigvedic deities Indra, Varuna, Mitra & Nasatya' },
           { label: 'Chief Gods & Assemblies', value: 'Indra (Purandara, 250 hymns), Agni, Varuna, Soma • Sabha, Samiti, Vidatha, Gana (women attended Sabha & Vidatha)' },
           { label: 'Varna origin', value: 'Purusha Sukta (Mandala 10 — late addition) — flexible & occupation-based initially' },
@@ -447,7 +447,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           { label: 'Four Vedas & 18 Puranas', value: 'Rig (hymns), Sama (music/chants), Yajur (sacrificial prose), Atharva (charms & medicine) + 18 Maha-Puranas (Matsya earliest, Bhagavata, Vishnu)' },
           { label: 'Upanishads (108)', value: 'Mundaka ("Satyameva Jayate"), Katha (Nachiketa-Yama), Chandogya, Jabala (4 Ashramas)' },
           { label: 'Upavedas & 6 Vedangas', value: '4 Upavedas (Ayurveda, Dhanurveda, Gandharvaveda, Shilpaveda); 6 Vedangas (Shiksha, Kalpa, Vyakarana, Nirukta, Chandas, Jyotisha)' },
-          { label: 'Shad-Darshana (6 Schools)', value: 'Samkhya (Kapila), Yoga (Patanjali), Nyaya (Gautama), Vaisheshika (Kanada), Purva Mimamsa (Jaimini), Vedanta (Badarayana)' },
+          { label: 'Shad-Darshana (6 Schools)', value: 'Samkhya (Kapila), Yoga (Patanjali), Nyaya (Gautama), Vaisheshika (Kanada), Purva Mimamsa (Jaimini), Uttara Mimamsa / Vedanta (Badarayana / Vyasa)' },
           { label: 'Pottery marker', value: 'Painted Grey Ware (PGW)' },
           { label: 'Taxes', value: 'Bali became a mandatory regular tax; Sangrihitri (treasurer)' },
         ],
@@ -769,7 +769,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         keyFacts: [
           { label: '4 Buddhist Councils', value: 'First Buddhist Council: Rajagriha (483 BCE, Ajatashatru; Pres: Mahakashyapa/Mahakassapa) • 2nd Vaishali (383 BCE, Kalashoka; Pres: Sabakami) • 3rd Pataliputra (250 BCE, Ashoka; Pres: Moggaliputta Tissa) • 4th Kundalavana, Kashmir (72 CE, Kanishka; Pres: Vasumitra)' },
           { label: 'Tripitakas & Philosophy', value: 'Vinaya (monastic rules), Sutta (sermons/Jatakas), Abhidhamma (philosophy); Acharya Nagarjuna’s Prajnaparamita / Madhyamika (Sunyavada)' },
-          { label: 'Major Sects', value: 'Theravada/Hinayana (orthodox, Pali) vs Mahayana (Bodhisattvas, Sanskrit) vs Vajrayana' },
+          { label: 'Major Sects', value: 'Theravada / Hinayana (Theravadins prominent at Nasik & Kanheri caves, Pali) vs Mahayana (Bodhisattvas, Sanskrit) vs Vajrayana' },
           { label: 'Stupa Anatomy', value: 'Anda (hemispherical dome), Harmika (sacred square railing summit), Yashti & Chhatri (umbrella shaft), Medhi (terrace), Pradakshinapatha & Torana (carved gateways)' },
         ],
         personalities: ['Gautama Buddha', 'Mahakashyapa (Mahakassapa)', 'Sabakami', 'Moggaliputta Tissa', 'Vasumitra', 'Ashvaghosha', 'Acharya Nagarjuna'],
@@ -833,7 +833,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         ],
         story: {
           backdrop:
-            'Rooted in 24 Tirthankaras (1st Rishabhanatha, 23rd Parshvanatha), Jainism was revitalized in the 6th century BCE by 24th Tirthankara Vardhamana Mahavira.',
+            'Rooted in 24 Tirthankaras (1st Rishabhadeva / Rishabhanatha [Adinath], 23rd Parshvanatha), Jainism was revitalized in the 6th century BCE by 24th Tirthankara Vardhamana Mahavira.',
           whatHappened:
             'Attaining Kaivalya (omniscience) at age 42 on the Rijupalika river, Mahavira added Brahmacharya as the 5th vow to Parshvanatha’s 4 (Ahimsa, Satya, Asteya, Aparigraha). Liberation requires Triratna (Right Faith, Right Knowledge, Right Conduct) and extreme Ahimsa. During a Magadha famine (~300 BCE), Bhadrabahu led followers south to Shravanabelagola (remaining sky-clad Digambaras), while Sthulabahu’s northern group adopted white robes (Svetambaras).',
           whyItMatters:
@@ -1280,14 +1280,14 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           backdrop:
             'While Kushanas held the North, the Deccan was unified by the Satavahanas (Simuka, Hala, Gautamiputra Satakarni) and Tamilakam by the Muvendar (Cheras, Cholas, Pandyas).',
           whatHappened:
-            'Satavahanas issued lead/potin/silver coins, pioneered tax-free land grants (Brahmadeya) to Brahmins/monks, used metronymics (Gautamiputra, Vasisthiputra), and defeated Shaka Nahapana (Nasik Prasasti by Gautami Balashri; Nanaghat inscription of Queen Naganika records Vedic Ashvamedhas). King Hala compiled Gatha Saptasati in Prakrit while Gunadhya composed Brihatkatha in Paishachi Prakrit (not Sanskrit). Further south, Sangam poets at Madurai produced Ettuthogai, Pattuppattu, Tolkappiyam, Tirukkural, and Silappadikaram; Chola Karikala built the Kallanai (Grand Anicut) on Kaveri.',
+            'Satavahanas issued lead/potin/silver coins, pioneered tax-free land grants (Brahmadeya) to Brahmins/monks, used metronymics (Gautamiputra, Vasishtiputra Pulomavi), and defeated Shaka Nahapana (Nasik Prashasti of Vasishtiputra Pulomavi by mother Gautami Balashri; Nanaghat inscription of Queen Naganika records Vedic Ashvamedhas). King Hala compiled Gatha Saptasati in Prakrit, Gunadhya composed Brihatkatha in Paishachi Prakrit (not Sanskrit), and Jain scholar Somadeva Suri ("Syadvadachala Simha") enriched Deccan letters; Pulomavi III was the last Puranic Satavahana king. Further south, Sangam poets at Madurai produced Ettuthogai, Pattuppattu, Tolkappiyam, Tirukkural, and Silappadikaram; Chola Karikala built the Kallanai (Grand Anicut) on Kaveri.',
           whyItMatters:
             'Satavahanas acted as the cultural bridge between North and South India and forged Andhra’s earliest unified political and Buddhist heritage.',
           andhraAngle:
             'Dhanyakataka (Amaravati), Bhattiprolu, and Nagarjunakonda flourished; Satavahana administrative terms Kataka & Skandhavara denote military-camp capitals. Post-Satavahana Andhra was ruled by the Ikshvakus of Vijayapuri (Vasisthiputra Chantamula, Virapurushadatta — Nagarjunakonda Maha Chaitya), Brihatphalayanas (Jayavarman’s Kondamudi copper plates), Ananda Gotrikas (Damodaravarman’s Mattepad plates & Chejerla Kapoteshwara temple), and Salankayanas of Vengi (Hastivarman).',
         },
         keyFacts: [
-          { label: 'Satavahana Rulers & Texts', value: 'Simuka (founder), Hala (Gatha Saptasati), Gautamiputra Satakarni ("Ekabrahmana"), Yajna Sri • Gunadhya’s Brihatkatha (Paishachi Prakrit), Sarvavarma’s Katantra • Nanaghat & Nasik inscriptions • Katakas/Skandhavaras (military camps)' },
+          { label: 'Satavahana Rulers & Texts', value: 'Simuka (founder), Hala (Gatha Saptasati), Gautamiputra Satakarni ("Ekabrahmana"), Vasishtiputra Pulomavi, Yajna Sri, Pulomavi III (last Puranic king) • Gunadhya’s Brihatkatha (Paishachi Prakrit), Sarvavarma’s Katantra, Somadeva Suri ("Syadvadachala Simha") • Nanaghat & Nasik inscriptions • Katakas/Skandhavaras (military camps)' },
           { label: 'Post-Satavahana AP Dynasties', value: 'Ikshvakus of Vijayapuri (Chantamula) → Brihatphalayanas (Jayavarman, Kondamudi plates) → Ananda Gotrikas (Damodaravarman, Mattepad plates, Chejerla apsidal temple) → Salankayanas (Vengi)' },
           { label: 'Sangam Dynasties & Society', value: 'Chera (Bow; Senguttuvan), Chola (Tiger; Karikala), Pandya (Fish; Nedunjeliyan); Vellalars (rich peasants), Arasar (ruling class), Kadaisiyar (labourers)' },
           { label: 'Sangam Literature & Tinai', value: 'Sangam literature: Tolkappiyam (grammar), Ettuthogai, Pattuppattu, Tirukkural, Silappadikaram, Manimekalai; 5 Tinai zones (Kurinji, Mullai, Marutam, Neytal, Palai)' },
@@ -1402,13 +1402,13 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           { label: 'Rock-Cut Cave Sequence', value: 'Barabar (Mauryan/Ajivika) → Karle & Bhaja (Satavahana Hinayana Chaityas) → Ajanta (Vakataka/Gupta murals) → Ellora (Chalukya/Rashtrakuta) → Elephanta (Trimurti)' },
           { label: 'Science & Maths', value: 'Aryabhata (Aryabhatiya, Surya Siddhanta, π=3.1416, Earth rotates); Sushruta/Vagbhata' },
           { label: 'Literature & Polity Texts', value: 'Kalidasa (Abhijnanashakuntalam, Meghaduta); Vishakhadatta (Mudrarakshasa); Kamandaka (Nitisara); Panchatantra (Vishnu Sharma)' },
-          { label: 'Dynasty Ladder & Coins', value: 'Founder: Sri Gupta • Real Founder: Chandragupta I • Zenith: Samudragupta & Chandragupta II • Last: Vishnugupta • Gold Dinars (Bayana hoard) & silver Rupaka' },
+          { label: 'Dynasty Ladder & Coins', value: 'Founder: Sri Gupta • Real Founder: Chandragupta I • Zenith: Samudragupta ("Kaviraja" — veena-player coins) & Chandragupta II • Last: Vishnugupta • Gold Dinars (Bayana hoard) & silver Rupaka' },
         ],
         personalities: ['Samudragupta', 'Harisena', 'Chandragupta II', 'Fa-Hien', 'Kalidasa', 'Aryabhata', 'Skandagupta'],
         visualBreakdown: {
           title: 'Gupta Navaratnas, Science & Architecture',
           items: [
-            { heading: 'Kalidasa & Literature', detail: 'Abhijnanashakuntalam, Meghaduta, Kumarasambhava; Vishakhadatta (Mudrarakshasa); Sudraka (Mrichchhakatika).', badge: 'Literature' },
+            { heading: 'Kalidasa & Literature', detail: 'Abhijnanashakuntalam, Meghaduta, Kumarasambhava; Vishakhadatta (Mudrarakshasa); Shudraka / Sudraka (Mrichchhakatika).', badge: 'Literature' },
             { heading: 'Aryabhata & Varahamihira', detail: 'Aryabhatiya (zero, decimal, Earth rotation, eclipses); Varahamihira (Brihat Samhita, Panchasiddhantika & Romaka Siddhanta astronomy).', badge: 'Science' },
             { heading: 'Dhanvantari & Sushruta', detail: 'Ayurveda & surgical traditions; Vagbhata (Ashtanga Hridaya); Vetala Bhatta & Amarasimha (Amarakosha).', badge: 'Medicine' },
             { heading: 'Temples & Ajanta Art', detail: 'Nagara shikhara debut (Deogarh Dashavatara), Bhitargaon brick temple, Ajanta Caves 16/17, Mehrauli Iron Pillar.', badge: 'Art' },
@@ -1536,7 +1536,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           backdrop:
             'After Gupta collapse, Harshavardhana (Pushyabhuti dynasty of Thanesar) moved his capital to Kanauj, shifting North India’s centre of gravity from Pataliputra to the Ganga-Yamuna Doab.',
           whatHappened:
-            'Harsha united North India and defeated Vallabhi (Navsari Copper Plate Inscription), but was decisively defeated on the Narmada river (~618–630 CE) by Chalukya king Pulakeshin II (celebrated in Ravikirti’s Aihole Inscription). Harsha wrote three Sanskrit plays (Nagananda, Ratnavali, Priyadarsika) while court poet Banabhatta wrote Harshacharita and Kadambari. Chinese scholar Hiuen Tsang (Xuanzang) spent years at Nalanda University (under Chancellor Silabhadra / Shilabhadra), recorded Harsha’s 5-yearly Prayag charity assembly (Mahamoksha Parishad), and wrote Si-Yu-Ki; later came I-Tsing (Yijing, 671–695 CE, post-Harsha).',
+            'After Maukhari king Grahavarman of Kanauj (married to Harsha’s sister Rajyashri) was killed, Harsha united Thanesar and Kanauj, consolidated North India, and defeated Vallabhi (Navsari Copper Plate Inscription), but was decisively defeated on the Narmada river (~618–630 CE) by Chalukya king Pulakeshin II (celebrated in Ravikirti’s Aihole Inscription). Harsha wrote three Sanskrit plays (Nagananda, Ratnavali, Priyadarsika) while court poet Banabhatta wrote Harshacharita and Kadambari. Chinese scholar Hiuen Tsang (Xuanzang) spent years at Nalanda University (under Chancellor Silabhadra / Shilabhadra), recorded Harsha’s 5-yearly Prayag charity assembly (Mahamoksha Parishad), and wrote Si-Yu-Ki; later came I-Tsing (Yijing, 671–695 CE, post-Harsha).',
           whyItMatters:
             'Kanauj’s prestige made it the prize of the later Tripartite Struggle; Nalanda & Takshashila stand as Asia’s greatest early universities.',
         },
@@ -1660,7 +1660,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         keyFacts: [
           { label: 'Why This War Happened', value: 'Kanauj (Harsha’s former seat) held top imperial prestige and Ganga river-trade control; Palas, Pratiharas & Rashtrakutas fought 200 years to install puppet rulers and claim chakravartin status' },
           { label: 'Three Powers, Senas & Kashmir', value: 'Palas (Gopala, Dharmapala — Vikramashila) → Senas (Lakshmana Sena, Jayadeva’s Gita Govinda) • Pratiharas (Mihira Bhoja) • Rashtrakutas (Dantidurga, Krishna I, Amoghavarsha) • Kashmir: Karkota Lalitaditya (Martand), Queen Didda, Kalhana’s Rajatarangini' },
-          { label: 'Rajput Monuments', value: 'Khajuraho Temples (Chandelas), Modhera Sun Temple & Dilwara Jain Temples (Solankis), Konark/Jagannath (Eastern Gangas)' },
+          { label: 'Rajput Monuments', value: 'Khajuraho Temples (Chandelas), Modhera Sun Temple & Dilwara Jain Temples (Mt. Abu, dedicated to 1st Tirthankara Adinath, Solankis), Konark Sun Temple (Narasimhadeva I) & Puri Jagannath Temple (Anantavarman Chodaganga, Eastern Gangas)' },
         ],
         personalities: ['Dharmapala', 'Mihira Bhoja', 'Amoghavarsha', 'Lalitaditya & Kalhana', 'Jayadeva'],
       },
@@ -1718,7 +1718,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           backdrop:
             'Peninsular India saw a fierce rivalry over the fertile Raichur/Krishna-Tungabhadra doab between the Pallavas of Kanchipuram and the Chalukyas of Badami (Vatapi).',
           whatHappened:
-            'After Pallava founder Simhavishnu and Badami Chalukya founder Pulakeshin I, Pulakeshin II defeated Pallava Mahendravarman I and appointed his brother Kubja Vishnuvardhana over Vengi (Eastern Chalukyas of AP, 624–1070 CE). In 642 CE, Narasimhavarman I ("Mamalla") captured Vatapi; later the last Pallava Aparajitavarman fell to Aditya I Chola. Pallava Ghatikas at Kanchi became elite Sanskrit learning centres. Chola princesses Kundavai (mother of Rajaraja Narendra) and Ammanga Devi (his queen) cemented Chola–Vengi ties, while Rajaraja Narendra issued the Nandampudi grant (to Narayana Bhatta) and sponsored Nannaya Bhattaraka ("Adikavi") to begin the Telugu Mahabharata.',
+            'After Pallava founder Simhavishnu and Badami Chalukya founder Pulakeshin I (originally feudatories of the Kadambas before asserting Vatapi independence), Pulakeshin II defeated Pallava Mahendravarman I and appointed his brother Kubja Vishnuvardhana over Vengi (Eastern Chalukyas of AP, 624–1070 CE). Later greats Gunaga Vijayaditya (military zenith), Yuddhamalla (885 CE Bezawada inscription) & Kulottunga I (1st Chalukya-Chola emperor) shaped coastal Andhra. In 642 CE, Narasimhavarman I ("Mamalla") captured Vatapi; later the last Pallava Aparajitavarman fell to Aditya I Chola. Pallava Ghatikas at Kanchi became elite Sanskrit learning centres. Chola princesses Kundavai (mother of Rajaraja Narendra) and Ammanga Devi (his queen) cemented Chola–Vengi ties, while Rajaraja Narendra issued the Nandampudi grant (to Narayana Bhatta) and sponsored Nannaya Bhattaraka ("Adikavi") to begin the Telugu Mahabharata.',
           whyItMatters:
             'Pallavas pioneered Dravida temple architecture (Cave → Monolithic Rathas → Structural Shore/Kailasanatha temples), while Chalukyas pioneered Vesara (Badami, Aihole, Pattadakal).',
           andhraAngle:
@@ -1726,8 +1726,8 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Why This War Happened', value: 'Centuries-long rivalry for fertile Krishna–Tungabhadra Doab & Vengi revenues: Pulakeshin II invaded Kanchi first; Narasimhavarman I retaliated to avenge his father and captured Vatapi (642 CE)' },
-          { label: 'Pallava & Chalukya Rulers', value: 'Pallavas: Simhavishnu (founder), Sivaskandavarman (Prakrit; Manchikallu/Maidavolu), Vishnugopa, Mahendravarman I, Narasimhavarman I (greatest), Nandivarman II, Aparajitavarman (last) • Badami: Pulakeshin I (founder) → Pulakeshin II (greatest)' },
-          { label: 'AP Milestones & Literature', value: 'Vishnukundinas (Madhavavarman IV Janasraya, Denduluru; Undavalli & Mogalarajapuram caves) → Renati Cholas (Kalamalla 575 CE & Erragudipadu earliest Telugu inscriptions) → Eastern Chalukyas (Kubja Vishnuvardhana, Nedumba Vasati, Vipparla inscription) → Rajaraja Narendra, Nandampudi grant (Narayana Bhatta) & Adikavi Nannaya' },
+          { label: 'Pallava & Chalukya Rulers', value: 'Pallavas: Simhavishnu (founder), Sivaskandavarman (Prakrit; Manchikallu/Maidavolu), Vishnugopa, Mahendravarman I, Narasimhavarman I (greatest), Nandivarman II, Aparajitavarman (last) • Badami (ex-Kadamba feudatories): Pulakeshin I (founder) → Pulakeshin II (greatest)' },
+          { label: 'AP Milestones & Literature', value: 'Vishnukundinas (Madhavavarman IV Janasraya, Denduluru; Undavalli & Mogalarajapuram caves) → Renati Cholas (Kalamalla 575 CE & Erragudipadu earliest Telugu inscriptions) → Eastern Chalukyas (Kubja Vishnuvardhana, Gunaga Vijayaditya, Yuddhamalla’s 885 CE Bezawada inscription, Kulottunga I; Nedumba Vasati, Vipparla inscription) → Rajaraja Narendra, Nandampudi grant (Narayana Bhatta) & Adikavi Nannaya' },
         ],
         personalities: ['Pulakeshin II', 'Narasimhavarman I', 'Kubja Vishnuvardhana', 'Nannaya Bhattaraka'],
       },
@@ -1801,8 +1801,8 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Dynasty Ladder & Local Self-Govt', value: 'Founder: Vijayalaya → Greatest: Rajaraja I & Rajendra I → Last: Rajendra III • Mandalams → Valanadus → Nadus → Ur / Sabha / Nagaram (Uttaramerur Inscription)' },
-          { label: 'Land Grants', value: 'Vellanvagai (peasant), Brahmadeya (Brahmin), Devadana (temple), Shalabhoga (school)' },
-          { label: 'Chola Art & Bronzes', value: 'Brihadeeswarar UNESCO temples; lost-wax (Cire Perdue) bronze Nataraja statues' },
+          { label: 'Land Grants', value: 'Vellanvagai (non-Brahmin peasant), Brahmadeya (Brahmin), Devadana (temple), Shalabhoga (school), Pallichchhandam (Jain institutions)' },
+          { label: 'Chola Art & Temple Parts', value: 'Brihadeeswarar UNESCO temples (Garbhagriha inner sanctum & Mandapa pillared assembly hall); lost-wax (Cire Perdue) bronze Nataraja statues' },
         ],
         personalities: ['Vijayalaya', 'Parantaka I', 'Rajaraja I', 'Rajendra I'],
         visualBreakdown: {
@@ -1862,7 +1862,7 @@ export const ANCIENT_SLICES: TimeSlice[] = [
           backdrop:
             'As Kalyani Chalukyas faded in the 12th century, three powerful successor kingdoms arose: Yadavas (Devagiri), Hoysalas (Dwarasamudra), and Kakatiyas (Warangal).',
           whatHappened:
-            'The Kakatiyas (Ganapati Deva, Queen Rudrama Devi — praised by Marco Polo at Motupalli port, and Prataparudra) built chain-tanks, fortified Orugallu, instituted the Nayankara military system, and raised the UNESCO Ramappa Temple (floating bricks). After Prataparudra fell to the Tughlaqs (1323), Andhra nobles led by Prolaya Nayaka and Prolaya Vema Reddi liberated coastal Andhra, founding the Reddi Kingdom (Addanki/Kondavidu, 1325–1448), patronizing Telugu greats Srinatha and Potana.',
+            'The Kakatiyas (Ganapati Deva, Queen Rudrama Devi — praised by Marco Polo at Motupalli port, and Prataparudra) built chain-tanks, fortified Orugallu, instituted the Nayankara military system, and raised the UNESCO Ramappa Temple (floating bricks). After Prataparudra fell to the Tughlaqs (1323), Andhra nobles led by the Musunuri Nayakas (Prolaya Nayaka & Kapaya Nayaka, who liberated Orugallu/Warangal) and Prolaya Vema Reddi liberated coastal Andhra, founding the Reddi Kingdom (Addanki/Kondavidu, 1325–1448), patronizing Telugu greats Srinatha and Potana.',
           whyItMatters:
             'These kingdoms shaped Deccan/Andhra irrigation, Nayankara administration (later adopted by Vijayanagara), and classical Telugu/Kannada literature.',
           andhraAngle:
@@ -1870,8 +1870,8 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Kalyani Chalukyas', value: 'Vikramaditya VI (Bilhana’s Vikramankadevacharita; Vijnaneshwara’s Mitakshara)' },
-          { label: 'Kakatiya Rulers & Taxes', value: 'Sanigaram inscription (Beta I/Prola I) • Rudradeva/Prataparudra I (capital Anumakonda → Orugallu, Thousand Pillar Temple), Ganapatideva (Motupalli port), Rudrama Devi, Prataparudra II • Taxes: Navidadere (barbers), Melivamsam (ploughs), Manevana (houses), Tudimeya (marriage)' },
-          { label: 'Reddi Capital & AP Poets', value: 'Addanki → Kondavidu → Rajahmundry • Ketana (Dasakumara Charitram / "Abhinava Dandi"), Kavitrayam (Nannaya, Tikkana, Errapragada / Errana), Srinatha & Potana' },
+          { label: 'Kakatiya Rulers, Inscriptions & Taxes', value: 'Sanigaram inscription (Beta I/Prola I) • Rudradeva/Prataparudra I (capital Anumakonda → Orugallu, Thousand Pillar Temple), Ganapatideva (Motupalli port), Rudrama Devi, Prataparudra II • Dharmasagaram inscription (mentions Jalakaranda musical instrument) • Taxes: Navidadere (barbers), Melivamsam (ploughs), Manevana (houses), Tudimeya (marriage)' },
+          { label: 'Musunuri, Reddi, Velama & AP Literature', value: 'Musunuri Nayakas (Prolaya & Kapaya Nayaka liberated Warangal post-1323) • Reddi Capitals (Addanki → Kondavidu → Rajahmundry; Anavema Reddi built Vira Siromantapa at Srisailam) • Recherla Velamas: Singabhupala II (Sangita Sudhakaram) • Literature: Pavuluri Mallana (Ganitasarasangraha in Telugu), Vidyanatha (Prataparudra Yashobhushanam), Kridabhiramam (Orugallu city life), Ketana ("Abhinava Dandi"), Kavitrayam (Nannaya, Tikkana, Errapragada), Srinatha & Potana' },
         ],
         personalities: ['Vikramaditya VI', 'Vishnuvardhana (Hoysala)', 'Ganapati Deva', 'Rudrama Devi', 'Prolaya Vema Reddi', 'Srinatha'],
         visualBreakdown: {
