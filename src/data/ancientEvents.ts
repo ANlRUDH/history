@@ -1251,8 +1251,8 @@ export const ANCIENT_SLICES: TimeSlice[] = [
             icon: 'temple',
             color: '#dc2626',
             sceneType: 'stupa',
-            detail: 'On the Krishna River in Guntur/Palnadu (AP), Dharanikota served as the eastern Satavahana capital, adjacent to the magnificent Amaravati Mahachaitya (white Palnad limestone stupa) and Acharya Nagarjuna’s Nagarjunakonda upstream — a world hub of Mahayana Buddhism.',
-            facts: ['Amaravati School used white/greenish limestone (distinct from Gandhara/Mathura)', 'Key AP site: Satavahanas & Ikshvakus of Vijayapuri'],
+            detail: 'On the Krishna River in Guntur/Palnadu (AP), Dharanikota served as the eastern Satavahana capital, adjacent to the magnificent Amaravati Mahachaitya (white Palnad limestone stupa) and Acharya Nagarjuna’s Nagarjunakonda upstream — a world hub of Mahayana Buddhism linked to Buddhist scholars Aryadeva (Chittasuddhi Prakarana) and logician Dignaga.',
+            facts: ['Amaravati School used white/greenish limestone (distinct from Gandhara/Mathura)', 'Key AP site: Satavahanas, Ikshvakus of Vijayapuri & Buddhist scholars Nagarjuna, Aryadeva & Dignaga'],
           },
           {
             id: 'madurai',
@@ -1870,8 +1870,8 @@ export const ANCIENT_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Kalyani Chalukyas', value: 'Vikramaditya VI (Bilhana’s Vikramankadevacharita; Vijnaneshwara’s Mitakshara)' },
-          { label: 'Kakatiya Rulers, Inscriptions & Taxes', value: 'Sanigaram inscription (Beta I/Prola I) • Rudradeva/Prataparudra I (capital Anumakonda → Orugallu, Thousand Pillar Temple), Ganapatideva (Motupalli port), Rudrama Devi, Prataparudra II • Dharmasagaram inscription (mentions Jalakaranda musical instrument) • Taxes: Navidadere (barbers), Melivamsam (ploughs), Manevana (houses), Tudimeya (marriage)' },
-          { label: 'Musunuri, Reddi, Velama & AP Literature', value: 'Musunuri Nayakas (Prolaya & Kapaya Nayaka liberated Warangal post-1323) • Reddi Capitals (Addanki → Kondavidu → Rajahmundry; Anavema Reddi built Vira Siromantapa at Srisailam) • Recherla Velamas: Singabhupala II (Sangita Sudhakaram) • Literature: Pavuluri Mallana (Ganitasarasangraha in Telugu), Vidyanatha (Prataparudra Yashobhushanam), Kridabhiramam (Orugallu city life), Ketana ("Abhinava Dandi"), Kavitrayam (Nannaya, Tikkana, Errapragada), Srinatha & Potana' },
+          { label: 'Kakatiya Rulers, Inscriptions & Taxes', value: 'Inscriptions: Sanigaram (Beta I/Prola I), Anumakonda (Rudradeva), Bayyaram tank (Mailamba — Ganapatideva’s sister), Motupalli Abhaya Shasana (Ganapatideva), Dharmasagaram (mentions Jalakaranda instrument) • Rulers: Rudradeva/Prataparudra I, Ganapatideva, Rudrama Devi, Prataparudra II • Taxes: Navidadere (barbers), Melivamsam (ploughs), Manevana (houses), Tudimeya (marriage)' },
+          { label: 'Musunuri, Reddi, Velama & AP Literature', value: 'Musunuri Nayakas (Prolaya & Kapaya Nayaka liberated Warangal post-1323) • Reddi Order: Prolaya Vema → Anavota → Anavema (Vira Siromantapa at Srisailam) → Kumaragiri → Pedakomati Vema Reddi (Addanki → Kondavidu → Rajahmundry) • Recherla Velamas: Singabhupala II (Sangita Sudhakaram) • Literature: Pavuluri Mallana (Ganitasarasangraha), Vidyanatha (Prataparudra Yashobhushanam), Vinukonda Vallabharaya (Kridabhiramam), Ketana (Andhra Bhasha Bhushanam & Dasakumara Charitram), Marana (Markandeya Puranam), Manchena (Keyurabahu Charitra), Kavitrayam (Nannaya, Tikkana [Mahabharata & Nirvachanottara Ramayanam], Errapragada), Srinatha & Potana' },
         ],
         personalities: ['Vikramaditya VI', 'Vishnuvardhana (Hoysala)', 'Ganapati Deva', 'Rudrama Devi', 'Prolaya Vema Reddi', 'Srinatha'],
         visualBreakdown: {

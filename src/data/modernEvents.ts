@@ -118,7 +118,7 @@ export const MODERN_SLICES: TimeSlice[] = [
             icon: 'spark',
             color: '#9333ea',
             detail: 'French commander Marquis de Bussy controlled Hyderabad’s Nizam and received the Northern Circars (coastal AP). In Jan 1757, Bussy helped Vizianagaram’s Pusapati Vijayarama Raju besiege Ranga Rao of Bobbili (famous Battle of Bobbili; Tandra Paparayudu’s vengeance). Soon after, British Col. Forde defeated French at Condore (1758) & Padmanabham (1794) saw Vizianagaram’s heroic resistance.',
-            facts: ['1757: Battle of Bobbili (Bussy + Vijayanagaram vs Ranga Rao)', '1766: British East India Company secures Northern Circars'],
+            facts: ['1757: Battle of Bobbili (Bussy + Vijayanagaram vs Ranga Rao)', '1766: British East India Company secures Northern Circars; 1788: Acquisition of Guntur Circar; 1794: Battle of Padmanabham'],
           },
         ],
         story: {
@@ -676,7 +676,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Key Newspapers & Translations', value: 'Bengal Gazette (J.A. Hickey 1780) • Sambad Kaumudi & Mirat-ul-Akhbar (Ram Mohan Roy) • Brahmana Sevadhi (Debendranath Tagore) • Som Prakash (Vidyasagar) • Kesari/Mahratta (Tilak) • The Hindu (1878) • Gandhi translated John Ruskin’s Unto This Last as Sarvodaya' },
-          { label: 'Education & Reform Acts', value: 'Macaulay Minute 1835 ("a single shelf of a good European library...") & Downward Filtration → Lex Loci Act (1850) → Wood’s Despatch (1854) → Hunter Commission (1882 primary/secondary)' },
+          { label: 'Education & Reform Acts', value: 'Macaulay Minute (1835, Bentinck) → Lex Loci Act (1850) → Wood’s Despatch (1854, Dalhousie — Magna Carta of English Education) → Hunter Commission (1882, Ripon) → Raleigh Commission / Universities Act (1902–04, Curzon) → Sadler Commission (1917, Chelmsford) → Hartog Committee (1929, Irwin) → Wardha (1937) → Sargent Plan (1944, Wavell)' },
         ],
         personalities: ['Raja Ram Mohan Roy', 'Henry Vivian Derozio', 'Ishwar Chandra Vidyasagar', 'Charles Metcalfe', 'Charles Wood'],
         visualBreakdown: {
@@ -1054,7 +1054,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         },
         keyFacts: [
           { label: 'Organisations & Books', value: 'Brahmo Samaj (1828, Roy) • Paramhans Mandali (1849, Bombay) • Radhasoami Satsang (1861, Shiv Dayal Khatri) • Prarthana Samaj (1867, Atmaram Pandurang) • Satyashodhak (1873, Phule, Gulamgiri) • Arya Samaj (1875) • Deva Samaj (1887, Shiv Narayan Agnihotri) • Indian National Social Conference (1887, Ranade) • Servants of India (1905, Gopal Krishna Gokhale) • Indian Society of Oriental Art (1907, Abanindranath Tagore)' },
-          { label: 'AP, Madras & Dalit Reformers / Literature', value: 'Kandukuri Veeresalingam, Gurajada Apparao, Raghupati Venkataratnam Naidu, Gidugu Ramamurthy, Tripuraneni Ramaswamy Chowdary, Unnava Lakshminarayana (Malapalli), Sri Sri (Mahaprasthanam), Gurram Jashuva (Gabbilam; Poet of the Millennium), Rayaprolu Subbarao ("Abhinava Nannaya") • Madras Justice Party 1st CM: Subbarayalu Reddiar (1920) • Hyderabad Urdu daily: Rayyat (M. Narsinga Rao) • Marathi Dalit autobiography: Daya Pawar’s Baluta' },
+          { label: 'AP, Madras & Dalit Reformers / Literature', value: 'Kandukuri Veeresalingam, Gurajada Apparao (Kanyasulkam), Viswanatha Satyanarayana (Veyipadagalu), Raghupati Venkataratnam Naidu, Gidugu Ramamurthy, Tripuraneni Ramaswamy Chowdary, Unnava Lakshminarayana (Malapalli), Sri Sri (Mahaprasthanam), Gurram Jashuva (Gabbilam; Poet of the Millennium), Rayaprolu Subbarao ("Abhinava Nannaya") • Madras Justice Party 1st CM: Subbarayalu Reddiar (1920) • Hyderabad Urdu daily: Rayyat (M. Narsinga Rao) • Marathi Dalit autobiography: Daya Pawar’s Baluta' },
         ],
         personalities: ['Jyotiba Phule', 'Dayananda Saraswati', 'Sir Syed Ahmad Khan', 'Swami Vivekananda', 'Kandukuri Veeresalingam', 'Narayana Guru', 'Periyar'],
         visualBreakdown: {
@@ -1206,8 +1206,8 @@ export const MODERN_SLICES: TimeSlice[] = [
             point: { lon: 82.2, lat: 17.0 },
             icon: 'congress',
             color: '#0f766e',
-            detail: 'Bipin Chandra Pal’s April 1907 Andhra tour sparked the Vandemataram Movement — Rajahmundry College students led by Gadicherla Harisarvottama Rao defied Principal Mark Hunter’s ban on "Vande Mataram" badges, followed by Kakinada riots (1907), Kotappakonda riots (Feb 1909) & Tenali Bomb Case (April 1909) and Andhra Jateeya Kalasala (Machilipatnam). Later, Kakinada hosted the 1923 INC Session!',
-            facts: ['1907: Rajahmundry College Vandemataram strike (Gadicherla Harisarvottama Rao)', '1923: Kakinada INC Session (President Maulana Mohamed Ali; Deshoddharaka Nageswara Rao & Durgabai volunteered)'],
+            detail: 'Bipin Chandra Pal’s April 1907 Andhra tour sparked the Vandemataram Movement — Rajahmundry College students led by Gadicherla Harisarvottama Rao defied Principal Mark Hunter’s ban on "Vande Mataram" badges, followed by Kakinada riots (July 1907), Kotappakonda riots (Feb 1909), Tenali Bomb Case (April 1909) & Andhra Jateeya Kalasala. Earlier cultural renaissance was anchored by Komarraju Lakshmana Rao’s Srikrishnadevaraya Andhra Bhasha Nilayam (Hyderabad, 1901) & Vijnana Chandrika Granthamandali (1906), followed by Andhra Mahasabha sessions: 1st Bapatla (1913, Baiya Narasimheswara Sharma), 2nd Vijayawada (1914, Nyapati Subba Rao), 3rd Visakhapatnam (1915, Panagallu Raja / Raja Rama Rayaningar) & 4th Kakinada (1916, Mocherla Ramachandra Rao). Later, Kakinada hosted the 1923 INC Session!',
+            facts: ['1907: Rajahmundry Vandemataram strike; Komarraju Lakshmana Rao: Andhra Bhasha Nilayam (1901) & Vijnana Chandrika Granthamandali (1906)', 'Andhra Mahasabha: 1913 Bapatla (B.N. Sharma), 1914 Vijayawada (Nyapati Subba Rao), 1915 Vizag (Panagallu Raja), 1916 Kakinada (Mocherla) • 1923 Kakinada INC'],
           },
         ],
         story: {
@@ -1641,7 +1641,7 @@ export const MODERN_SLICES: TimeSlice[] = [
             icon: 'spark',
             color: '#ea580c',
             detail: 'C. Rajagopalachari led 100 volunteers 150 miles from Trichy to Vedaranyam (April 1930) to break the Salt Law in Tamil Nadu, while across Andhra Pradesh Konda Venkatappayya ("Desabhakta"), Tanguturi Prakasam, Bulusu Sambamurthy, and Unnava Lakshminarayana led massive salt satyagrahas in Guntur, Krishna, East Godavari & Nellore.',
-            facts: ['Vedaranyam March (TN): C. Rajagopalachari', 'AP Salt Satyagraha: Konda Venkatappayya, Tanguturi Prakasam (Madras), Bulusu Sambamurty (Kakinada) & Dandu Narayana Raju (West Godavari)'],
+            facts: ['Vedaranyam March (TN): C. Rajagopalachari', 'AP Salt Satyagraha: Tanguturi Prakasam (Madras), Bulusu Sambamurty (Kakinada), Dandu Narayana Raju (Mattapalem, W. Godavari), Kasi Viswanadham (Vadarevu) & Pattabhi Sitaramayya (Masulipatnam)'],
           },
           {
             id: 'yerwada-poona',
