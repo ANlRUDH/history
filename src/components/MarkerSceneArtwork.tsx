@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { MapMarker, MapRoute } from '../types';
+import { assetUrl } from '../utils/assetUrl';
 
 export function MarkerSceneArtwork({ marker }: { marker: MapMarker }) {
-  const src = marker.artImage ?? `/markers/${marker.id}.jpg`;
+  const src = assetUrl(marker.artImage ?? `/markers/${marker.id}.jpg`);
   const [isPortrait, setIsPortrait] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -40,7 +41,7 @@ export function MarkerSceneArtwork({ marker }: { marker: MapMarker }) {
 }
 
 export function RouteSceneArtwork({ route }: { route: MapRoute }) {
-  const src = `/routes/${route.id}.jpg`;
+  const src = assetUrl(`/routes/${route.id}.jpg`);
   const [isPortrait, setIsPortrait] = useState(false);
   const [failed, setFailed] = useState(false);
 

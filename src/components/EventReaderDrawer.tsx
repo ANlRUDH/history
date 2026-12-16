@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import type { HistoryEvent } from '../types';
+import { assetUrl } from '../utils/assetUrl';
 import { MarkerSceneArtwork, RouteSceneArtwork } from './MarkerSceneArtwork';
 
 interface EventReaderDrawerProps {
@@ -203,7 +204,7 @@ export function EventReaderDrawer({
 
         {/* Era Storybook Banner Artwork */}
         <div className="art-frame">
-          <img src={event.artImage} alt={event.title} loading="lazy" />
+          <img src={assetUrl(event.artImage)} alt={event.title} loading="lazy" />
           <div className="art-caption">{event.artCaption}</div>
         </div>
 
