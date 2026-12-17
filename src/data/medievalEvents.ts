@@ -277,6 +277,7 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
             point: { lon: 79.6, lat: 18.0 },
             icon: 'fort',
             color: '#be123c',
+            artImage: '/markers/warangal.jpg',
             detail: 'Malik Kafur besieged Kakatiya capital Orugallu (Warangal, Telangana) in 1309–10, forcing Prataparudra II to send a golden statue of himself and the world-famous Koh-i-Noor diamond to Delhi.',
             facts: ['Warangal siege (1309–10) yielded the Koh-i-Noor diamond', 'Later in 1323, Ulugh Khan (MBT) captured Prataparudra & annexed Warangal'],
           },
@@ -500,7 +501,7 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL', 'AP'],
         focus: { lon: 78.0, lat: 21.5 },
         teaser: 'Alvars & Nayanars, Shankara–Ramanuja–Basavanna, Kabir–Nanak–Tulsidas–Mirabai–Chaitanya, and Chishti/Suhrawardi Sufis.',
-        artImage: '/art/classical_south_india.jpg',
+        artImage: '/markers/varanasi-kabir.jpg',
         artCaption: 'Pan-Indian devotional networks linking shrines, khanqahs, and regional poetry.',
         markers: [
           {
@@ -550,7 +551,6 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
             point: { lon: 85.8, lat: 19.8 },
             icon: 'temple',
             color: '#b45309',
-            artImage: '/markers/nabadwip.jpg',
             detail: 'At Jagannath Puri (Odisha), Chaitanya Mahaprabhu spent his final 18 years (1515–33) deeply patronized by Gajapati king Prataparudra Deva, turning Puri into a premier centre of Vaishnava devotion.',
             facts: ['Spent final 18 years at Jagannath Puri (Odisha)', 'Patronized by Gajapati Prataparudra Deva'],
           },
@@ -872,7 +872,7 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL'],
         focus: { lon: 78.0, lat: 21.5 },
         teaser: 'Mughal miniature painting (Jahangir), Pietra Dura & Taj Mahal (Shah Jahan), and Aurangzeb’s fatal Deccan overreach.',
-        artImage: '/markers/golconda-1687.jpg',
+        artImage: '/markers/agra-taj.jpg',
         artCaption: 'Taj Mahal marble synthesis and Aurangzeb’s 25-year Deccan campaigns.',
         markers: [
           {
@@ -970,7 +970,6 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
             point: { lon: 80.89, lat: 17.67 },
             icon: 'temple',
             color: '#dc2626',
-            artImage: '/markers/charminar-hyd.jpg',
             detail: 'On the Godavari river in Bhadradri Kothagudem (eastern Telangana), tahsildar Kancherla Gopanna ("Bhakta Ramadasu") under Qutb Shahi ruler Tana Shah used land revenue to build the famous Sri Rama temple at Bhadrachalam, composing immortal Telugu Keertanas during his imprisonment in Golconda.',
             facts: ['Bhakta Ramadasu (Kancherla Gopanna) composed Dasarathi Shatakamu & Rama Keertanas', 'Born at Nelakondapalli (Khammam, Telangana)'],
           },
@@ -1201,7 +1200,6 @@ export const MEDIEVAL_SLICES: TimeSlice[] = [
             point: { lon: 82.1, lat: 26.8 },
             icon: 'crown',
             color: '#b45309',
-            artImage: '/markers/murshidabad.jpg',
             detail: 'Saadat Khan ("Burhan-ul-Mulk") carved out autonomous Awadh (Faizabad / Lucknow, UP) in 1722, founding the Shia Nawabi line continued by Safdar Jung and Shuja-ud-Daulah (who fought at Buxar 1764).',
             facts: ['Awadh Nawabs: Saadat Khan → Safdar Jung → Shuja-ud-Daulah', 'Culture shifted from Faizabad to Lucknow (Bara Imambara)'],
           },

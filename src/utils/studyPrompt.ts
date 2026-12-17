@@ -13,14 +13,36 @@ export function buildEventStudyPrompt(event: HistoryEvent, slice?: TimeSlice): s
   lines.push('');
   lines.push('HOW TO PRESENT IT:');
   lines.push(
-    '1. Ultra-concise & understandable: Organize into 3–5 tight, story-driven micro-sections (Backdrop & Cause → Core Sequence → Turning Points & Significance → Regional/Analytical Angle) using plain, connected language—short enough to revise in 2–3 minutes without fluff.'
+    '1. Very short & intuitive (~300–550 words of prose): Break the topic into 3–5 tight, story-driven micro-sections (Backdrop & Cause → Core Sequence → Turning Points & Legacy → AP/Telangana & Analytical Angle) using clear, connected sentences—never bloated, easy to revise in 2–3 minutes.'
   );
   lines.push(
-    '2. Include images/visuals beside the text they represent: Pair each micro-section with a visual illustrating that exact idea (generate clear educational images/illustrations where supported, or render crisp inline SVG diagrams/maps/timelines/comparison cards directly alongside the text; never leave empty [image] placeholders or broken URLs).'
+    '2. Images/visuals right beside the text they represent: Pair EVERY micro-section with a visual directly depicting that specific idea, monument, route, battle, or person (generate clear educational illustrations/images where supported, or render crisp inline SVG diagrams/maps/timelines beside the text; never leave empty [image] placeholders or broken URLs).'
   );
   lines.push(
-    '3. Zero omissions: Naturally weave EVERY ruler, dynasty/chronology sequence, date, treaty/act, site & its state, inscription/book, key term, AP/Telangana link, and Mains analytical angle from the Topic Blueprint below into your explanation (clarify commonly confused pairs naturally; do NOT add quizzes or MCQs at the end).'
+    '3. Zero omissions: Naturally weave EVERY ruler, dynasty/chronology sequence, date, treaty/act, site & true state, inscription/book, key term, AP/Telangana link, and Mains perspective from the Topic Blueprint below into your summary (clarify easily confused pairs naturally; do NOT add MCQs or quizzes at the end).'
   );
+
+  const visualAnchors: string[] = [event.artCaption];
+  if (event.battle) {
+    visualAnchors.push(
+      `${event.battle.attacker.name} vs ${event.battle.defender.name} (${event.battle.outcomeTag})`
+    );
+  }
+  if (event.subBattles?.length) {
+    visualAnchors.push(event.subBattles.map((sb) => `${sb.title} (${sb.year})`).join(', '));
+  }
+  if (event.routes?.length) {
+    visualAnchors.push(event.routes.map((r) => r.label).join('; '));
+  }
+  if (event.markers?.length) {
+    visualAnchors.push(
+      event.markers
+        .slice(0, 5)
+        .map((m) => m.label)
+        .join(', ')
+    );
+  }
+  lines.push(`4. Specific visuals to depict: ${visualAnchors.join(' | ')}.`);
   lines.push('');
   lines.push('TOPIC BLUEPRINT (DO NOT MISS ANYTHING HERE):');
 

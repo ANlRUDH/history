@@ -97,7 +97,6 @@ export const MODERN_SLICES: TimeSlice[] = [
             point: { lon: 74.0, lat: 15.4 },
             icon: 'fort',
             color: '#0369a1',
-            artImage: '/markers/calicut-1498.jpg',
             detail: 'Captured by Afonso de Albuquerque from Bijapur in 1510, Goa became Estado da India’s headquarters (made capital by Nuno da Cunha, 1530). The Portuguese enforced Cartaze naval passes, introduced tobacco, potato, pineapple, chilli & cashew, and brought India’s first printing press (Goa, 1556).',
             facts: ['Capital moved from Cochin to Goa (Nuno da Cunha, 1530)', 'Introduced Cartaze naval pass system & printing press (1556)'],
           },
@@ -281,7 +280,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL', 'AP'],
         focus: { lon: 76.7, lat: 12.4 },
         teaser: 'Haider Ali & Tipu Sultan ("Tiger of Mysore", rockets) fight 4 wars until Seringapatam (1799); Nizam signs first Subsidiary Alliance.',
-        artImage: '/art/colonial_1857.jpg',
+        artImage: '/art/mysore_maratha_company.jpg',
         artCaption: 'Tipu Sultan’s Seringapatam fort and Wellesley’s Subsidiary Alliance web.',
         battle: {
           attacker: { name: 'British + Marathas + Nizam', leader: 'Lord Cornwallis / Wellesley', color: '#dc2626', badge: '🎖️', origin: { lon: 80.3, lat: 13.1 } },
@@ -374,7 +373,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL', 'AP'],
         focus: { lon: 76.0, lat: 19.5 },
         teaser: 'End of the Peshwas (1818) + Permanent Settlement (1793, Bengal), Ryotwari (1820, Madras/AP) & Mahalwari (1822, NW).',
-        artImage: '/art/colonial_1857.jpg',
+        artImage: '/art/mysore_maratha_company.jpg',
         artCaption: 'Defeat of Maratha Confederacy and regional colonial tax zones.',
         battle: {
           attacker: { name: 'British East India Co.', leader: 'Hastings / Arthur Wellesley', color: '#dc2626', badge: '🎖️', origin: { lon: 72.9, lat: 19.1 } },
@@ -485,7 +484,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL'],
         focus: { lon: 84.5, lat: 21.5 },
         teaser: 'Deindustrialisation of Indian weavers, one-way free trade, Home Charges, Railways & Dadabhai Naoroji’s Drain of Wealth.',
-        artImage: '/art/colonial_1857.jpg',
+        artImage: '/art/economic_drain_rail.jpg',
         artCaption: 'Deindustrialisation of textiles, plantation crops, and Home Charges outflow.',
         markers: [
           {
@@ -526,7 +525,6 @@ export const MODERN_SLICES: TimeSlice[] = [
             point: { lon: 76.7, lat: 11.4 },
             icon: 'spark',
             color: '#059669',
-            artImage: '/markers/assam-tea.jpg',
             detail: 'European planters cleared South Indian Nilgiri (Tamil Nadu) and Wayanad/Travancore (Kerala) hills for tea, coffee, cardamom & rubber estates tied to colonial export houses.',
             facts: ['Nilgiri Hills (TN) & Malabar/Coorg (KL/KA) transformed into plantation belts', 'Peasant cultivators displaced into wage labour'],
           },
@@ -557,7 +555,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL'],
         focus: { lon: 88.4, lat: 22.6 },
         teaser: 'Regulating Act (1773) → Pitt’s (1784) → Charter Acts ending EIC trade monopoly (1813/1833) & starting ICS open competition (1853).',
-        artImage: '/art/colonial_1857.jpg',
+        artImage: '/markers/calcutta-gg.jpg',
         artCaption: 'British Parliamentary charters centralizing governance in Calcutta.',
         markers: [
           {
@@ -604,7 +602,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL'],
         focus: { lon: 88.4, lat: 22.6 },
         teaser: 'Complete tenure tracker: Hastings, Cornwallis, Wellesley, Bentinck, Dalhousie, Canning, Lytton, Ripon, Curzon, Irwin to Mountbatten.',
-        artImage: '/art/revolt_1857_battles.jpg',
+        artImage: '/markers/viceroy-simla.jpg',
         artCaption: 'Imperial administrators who reshaped Indian law, press, land, and borders.',
         markers: [
           {
@@ -665,7 +663,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL'],
         focus: { lon: 88.4, lat: 22.6 },
         teaser: 'Brahmo Samaj (1828), Sati abolition (1829), Macaulay’s Minute (1835), Wood’s Despatch (1854) & early newspapers/founders.',
-        artImage: '/art/revolt_1857_battles.jpg',
+        artImage: '/markers/calcutta-brahmo.jpg',
         artCaption: 'Early printing presses, Calcutta colleges, and social reform debates.',
         markers: [
           {
@@ -922,7 +920,6 @@ export const MODERN_SLICES: TimeSlice[] = [
             point: { lon: 81.8, lat: 17.2 },
             icon: 'spark',
             color: '#be123c',
-            artImage: '/markers/hyd-ap-57.jpg',
             detail: 'In Andhra Pradesh (1857–58), Korukonda Subba Reddy revolted in East Godavari Agency, Sheikh Pir Shah led resistance in Kadapa, and Savara tribals under Dundasena rose in Parlakimedi.',
             facts: ['AP Rebels: Korukonda Subba Reddy (Godavari), Sheikh Pir Shah (Kadapa)', 'Savara tribal leader Dundasena in Parlakimedi'],
           },
@@ -965,7 +962,7 @@ export const MODERN_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL'],
         focus: { lon: 77.2, lat: 28.6 },
         teaser: 'GoI Act 1858 → Councils Acts (1861, 1892, 1909 Separate Electorates) → 1919 Dyarchy → 1935 Provincial Autonomy → 1947 Independence.',
-        artImage: '/art/colonial_1857.jpg',
+        artImage: '/markers/imperial-delhi.jpg',
         artCaption: 'Evolution of legislative councils from 1858 Crown takeover to 1947 Independence.',
         markers: [
           {
@@ -1042,7 +1039,6 @@ export const MODERN_SLICES: TimeSlice[] = [
             point: { lon: 74.3, lat: 31.5 },
             icon: 'scroll',
             color: '#d97706',
-            artImage: '/markers/bombay-arya.jpg',
             detail: 'Moving HQ to Lahore in 1877 made Punjab the powerhouse of Arya Samaj educational reform — Lala Hansraj founded DAV College Lahore (1886) while Swami Shraddhananda led Gurukul Kangri.',
             facts: ['1877: Arya Samaj HQ moved to Lahore', 'Lala Hansraj founded DAV College Lahore (1886)'],
           },
@@ -1705,7 +1701,6 @@ export const MODERN_SLICES: TimeSlice[] = [
             point: { lon: 81.5, lat: 16.5 },
             icon: 'spark',
             color: '#be123c',
-            artImage: '/markers/vedaranyam.jpg',
             detail: 'Across Coastal Andhra (1930), Konda Venkatappayya ("Desabhakta"), Bulusu Sambamurty (Kakinada), Dandu Narayana Raju (Mattapalem, W. Godavari), Kasi Viswanadham (Vadarevu), and Pattabhi Sitaramayya (Masulipatnam) led massive salt satyagrahas (while Tanguturi Prakasam prepared salt in Madras).',
             facts: ['AP Salt Satyagraha: Bulusu Sambamurty (Kakinada), Dandu Narayana Raju (Mattapalem)', 'Kasi Viswanadham (Vadarevu), Pattabhi Sitaramayya (Masulipatnam) & Prakasam (Madras)'],
           },

@@ -146,7 +146,7 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL', 'AP'],
         focus: { lon: 78.6, lat: 15.8 },
         teaser: 'First linguistic state (Andhra, Oct 1, 1953, Kurnool capital) → Fazl Ali Commission → 14 States & 6 UTs (Nov 1, 1956).',
-        artImage: '/art/freedom_struggle.jpg',
+        artImage: '/markers/kurnool.jpg',
         artCaption: 'Redrawing India’s internal map along linguistic lines.',
         markers: [
           {
@@ -227,7 +227,7 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
         exams: ['G1', 'G2', 'CGL'],
         focus: { lon: 77.2, lat: 28.6 },
         teaser: 'Planning Commission (1950), NAM (1961), Green Revolution (1966), 1962/1965/1971 Wars, 1975 Emergency & 1991 LPG liberalization.',
-        artImage: '/art/freedom_struggle.jpg',
+        artImage: '/markers/bhakra.jpg',
         artCaption: 'Building heavy industry, dams, science institutes, and Non-Aligned diplomacy.',
         markers: [
           {
@@ -247,7 +247,6 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
             point: { lon: 84.85, lat: 22.25 },
             icon: 'fort',
             color: '#0369a1',
-            artImage: '/markers/bhakra.jpg',
             detail: 'Under the 2nd Five-Year Plan (1956–61, P.C. Mahalanobis heavy-industry model), India established three flagship public-sector steel plants: Bhilai (Chhattisgarh, USSR), Rourkela (Odisha, West Germany), and Durgapur (West Bengal, UK) — later joined by Bokaro (3rd Plan, USSR).',
             facts: ['2nd Plan Steel Plants: Bhilai (USSR), Rourkela (W. Germany), Durgapur (UK)', 'Bokaro Steel Plant (Jharkhand, 3rd Plan — USSR)'],
           },
@@ -279,7 +278,6 @@ export const POST_INDEPENDENCE_SLICES: TimeSlice[] = [
             point: { lon: 72.96, lat: 22.56 },
             icon: 'spark',
             color: '#0369a1',
-            artImage: '/markers/nagaur-panchayat.jpg',
             detail: 'In Anand (Gujarat), Dr Verghese Kurien ("Milkman of India") launched Operation Flood (White Revolution, 1970) through the Amul dairy cooperative model, making India the world’s largest milk producer.',
             facts: ['White Revolution / Operation Flood (1970): Dr Verghese Kurien', 'Amul cooperative model centred at Anand, Gujarat'],
           },
