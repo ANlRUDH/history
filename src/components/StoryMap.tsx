@@ -256,8 +256,8 @@ export function StoryMap({
 
   const invScale = Math.max(0.55, Math.min(1.05, 1 / Math.pow(zoom, 0.45)));
 
-  // Compute non-overlapping label positions using outward radial fanning & multi-ring fallback
-  const placedMarkers = useMemo(() => {
+  // Compute non-overlapping label positions for route pills and markers using outward radial fanning
+  const { placedMarkers, routeLabelPos } = useMemo(() => {
     const eventsToShow = showAllSimultaneous
       ? visibleEvents
       : selectedEv
@@ -265,8 +265,9 @@ export function StoryMap({
       : [];
 
     const occupied: RectBox[] = [];
+    const routeLabelPos = new Map<string, [number, number]>();
 
-    // Reserve space around battle clash/origins, route pills, and background pips
+    // Reserve space around background event pips
     if (!showAllSimultaneous && visibleEvents.length > 1) {
       for (const ev of visibleEvents) {
         if (ev.id !== selectedEv?.id) {
@@ -277,51 +278,49 @@ export function StoryMap({
       }
     }
 
+    // Reserve exact battle clash starburst + title pill + attacker/defender crest boxes
     for (const ev of eventsToShow) {
-      const evActiveBattle =
+      const evActiveSb =
         ev.subBattles && ev.subBattles.length > 0
           ? ev.id === selectedEv?.id
             ? ev.subBattles.find((s) => s.id === focusedSubBattleId) ?? ev.subBattles[0]
             : ev.subBattles[0]
-          : ev.battle;
+          : null;
+      const evActiveBattle = evActiveSb ?? ev.battle;
       if (evActiveBattle) {
         const [cx, cy] = projectPoint(evActiveBattle.clashPoint);
+        const clashText = evActiveSb ? `${evActiveSb.title} (${evActiveSb.year})` : ev.title;
+        const clashHalfW = (Math.min(108, clashText.length * 3 + 12) + 3) * invScale;
         occupied.push({
-          x1: cx - 70 * invScale,
-          y1: cy - 40 * invScale,
-          x2: cx + 70 * invScale,
-          y2: cy + 20 * invScale,
+          x1: cx - 19 * invScale,
+          y1: cy - 19 * invScale,
+          x2: cx + 19 * invScale,
+          y2: cy + 19 * invScale,
+        });
+        occupied.push({
+          x1: cx - clashHalfW,
+          y1: cy - 36 * invScale,
+          x2: cx + clashHalfW,
+          y2: cy - 18 * invScale,
         });
         const [ax, ay] = projectPoint(evActiveBattle.attacker.origin);
         occupied.push({
-          x1: ax - 54 * invScale,
-          y1: ay - 16 * invScale,
-          x2: ax + 54 * invScale,
-          y2: ay + 34 * invScale,
+          x1: ax - 55 * invScale,
+          y1: ay - 15 * invScale,
+          x2: ax + 55 * invScale,
+          y2: ay + 31 * invScale,
         });
         const [dx, dy] = projectPoint(evActiveBattle.defender.origin);
         occupied.push({
-          x1: dx - 54 * invScale,
-          y1: dy - 16 * invScale,
-          x2: dx + 54 * invScale,
-          y2: dy + 34 * invScale,
+          x1: dx - 55 * invScale,
+          y1: dy - 15 * invScale,
+          x2: dx + 55 * invScale,
+          y2: dy + 31 * invScale,
         });
-      }
-      for (const route of ev.routes ?? []) {
-        const pts = route.points.map(projectPoint);
-        const mid = pts[Math.floor(pts.length / 2)];
-        if (mid) {
-          const ry = ev.battle ? mid[1] + 18 * invScale : mid[1] - 12 * invScale;
-          occupied.push({
-            x1: mid[0] - 88 * invScale,
-            y1: ry - 10 * invScale,
-            x2: mid[0] + 88 * invScale,
-            y2: ry + 10 * invScale,
-          });
-        }
       }
     }
 
+    // Reserve marker pin circles first so route pills don't sit on site pins either
     const rawEntries: {
       ev: HistoryEvent;
       marker: MapMarker;
@@ -369,6 +368,68 @@ export function StoryMap({
           isFocused: ev.id === selectedEv?.id && focusedMarkerId === m.id,
         });
       }
+    }
+
+    // Place route labels cleanly avoiding attacker/defender/clash pills and site pins
+    for (const ev of eventsToShow) {
+      (ev.routes ?? []).forEach((route, rIdx) => {
+        const pts = route.points.map(projectPoint);
+        const mid = pts[Math.floor(pts.length / 2)] || [VIEW_W / 2, VIEW_H / 2];
+        const shortRouteLbl =
+          route.label.length > 32 ? `${route.label.slice(0, 30)}…` : route.label;
+        const routeHalfW = (Math.min(102, shortRouteLbl.length * 3 + 12) + 3) * invScale;
+        const routeHalfH = 9 * invScale;
+        const routeOffsets: [number, number][] = [
+          [0, ev.battle ? 18 : -12],
+          [0, ev.battle ? -20 : 18],
+          [-64, -22],
+          [64, 22],
+          [-84, 22],
+          [84, -22],
+          [0, -42],
+          [0, 42],
+          [-115, 0],
+          [115, 0],
+        ];
+        let bestPos: [number, number] = [mid[0], mid[1] + (ev.battle ? 18 : -12) * invScale];
+        let bestBox: RectBox = {
+          x1: bestPos[0] - routeHalfW,
+          y1: bestPos[1] - routeHalfH,
+          x2: bestPos[0] + routeHalfW,
+          y2: bestPos[1] + routeHalfH,
+        };
+        let bestPen = Infinity;
+        for (const [ox, oy] of routeOffsets) {
+          const rx = mid[0] + ox * invScale;
+          const ry = mid[1] + oy * invScale;
+          if (rx - routeHalfW < 235 || rx + routeHalfW > VIEW_W - 12 || ry - routeHalfH < 48 || ry + routeHalfH > VIEW_H - 18) {
+            continue;
+          }
+          const box: RectBox = {
+            x1: rx - routeHalfW,
+            y1: ry - routeHalfH,
+            x2: rx + routeHalfW,
+            y2: ry + routeHalfH,
+          };
+          let overlap = 0;
+          for (const occ of occupied) {
+            if (boxesOverlap(box, occ)) overlap += boxOverlapArea(box, occ);
+          }
+          if (overlap === 0) {
+            bestPos = [rx, ry];
+            bestBox = box;
+            break;
+          }
+          const pen = overlap * 10 + Math.hypot(ox, oy) * 0.2;
+          if (pen < bestPen) {
+            bestPen = pen;
+            bestPos = [rx, ry];
+            bestBox = box;
+          }
+        }
+        occupied.push(bestBox);
+        routeLabelPos.set(`${ev.id}-${rIdx}`, bestPos);
+      });
     }
 
     const isCrowded = rawEntries.length >= 8 && zoom < 1.45;
@@ -522,7 +583,7 @@ export function StoryMap({
       });
     }
 
-    return items;
+    return { placedMarkers: items, routeLabelPos };
   }, [visibleEvents, selectedEv, showAllSimultaneous, focusedSubBattleId, focusedMarkerId, invScale, zoom, projection]);
 
   // Smooth Auto-Focus Camera (#1): glide camera to keep focused event/site/route/sub-battle centered cleanly
@@ -951,8 +1012,14 @@ export function StoryMap({
                     opacity={0.92}
                     className="animated-dash"
                   />
-                  {!recallMode && (
-                    <g transform={`translate(${mid[0]}, ${ev.battle ? mid[1] + 18 : mid[1] - 12}) scale(${invScale})`}>
+                  {!recallMode && (() => {
+                    const [rlx, rly] =
+                      routeLabelPos.get(`${ev.id}-${rIdx}`) ?? [
+                        mid[0],
+                        ev.battle ? mid[1] + 18 * invScale : mid[1] - 12 * invScale,
+                      ];
+                    return (
+                    <g transform={`translate(${rlx}, ${rly}) scale(${invScale})`}>
                       <rect
                         x={-Math.min(102, shortRouteLbl.length * 3 + 12)}
                         y={-9}
@@ -974,7 +1041,8 @@ export function StoryMap({
                         🧭 {shortRouteLbl}
                       </text>
                     </g>
-                  )}
+                    );
+                  })()}
                 </g>
               );
             })
