@@ -74,6 +74,28 @@ function boxesOverlap(a: RectBox, b: RectBox): boolean {
   return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
 }
 
+function boxOverlapArea(a: RectBox, b: RectBox): number {
+  const ox = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1);
+  const oy = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1);
+  return ox > 0 && oy > 0 ? ox * oy : 0;
+}
+
+/** Trim redundant secondary parenthetical names on crowded map clusters (>= 8 pins) */
+function compactMapLabel(label: string, compact: boolean): string {
+  if (compact) {
+    const paren = label.match(/^([^(]+)\(([^)]+)\)(.*)$/);
+    if (paren) {
+      const head = paren[1].trim();
+      const innerFirst = paren[2].split('/')[0].trim();
+      const rebuilt = `${head} (${innerFirst})`;
+      if (rebuilt.length <= 21) return rebuilt;
+      if (head.length <= 18) return head;
+    }
+    return label.length > 20 ? `${label.slice(0, 18)}…` : label;
+  }
+  return label.length > 28 ? `${label.slice(0, 26)}…` : label;
+}
+
 export function StoryMap({
   slice,
   visibleEvents,
@@ -227,7 +249,14 @@ export function StoryMap({
 
   const arrowId = (color: string) => `arrow-${color.replace(/[^a-zA-Z0-9]/g, '')}`;
 
-  // Compute non-overlapping label positions for markers of focused event(s)
+  const vbW = VIEW_W / zoom;
+  const vbH = VIEW_H / zoom;
+  const vbX = (VIEW_W - vbW) / 2 - pan.x;
+  const vbY = (VIEW_H - vbH) / 2 - pan.y;
+
+  const invScale = Math.max(0.55, Math.min(1.05, 1 / Math.pow(zoom, 0.45)));
+
+  // Compute non-overlapping label positions using outward radial fanning & multi-ring fallback
   const placedMarkers = useMemo(() => {
     const eventsToShow = showAllSimultaneous
       ? visibleEvents
@@ -242,7 +271,8 @@ export function StoryMap({
       for (const ev of visibleEvents) {
         if (ev.id !== selectedEv?.id) {
           const [fx, fy] = projectPoint(ev.focus);
-          occupied.push({ x1: fx - 14, y1: fy - 14, x2: fx + 14, y2: fy + 14 });
+          const r = 13 * invScale;
+          occupied.push({ x1: fx - r, y1: fy - r, x2: fx + r, y2: fy + r });
         }
       }
     }
@@ -256,31 +286,48 @@ export function StoryMap({
           : ev.battle;
       if (evActiveBattle) {
         const [cx, cy] = projectPoint(evActiveBattle.clashPoint);
-        occupied.push({ x1: cx - 72, y1: cy - 42, x2: cx + 72, y2: cy + 20 });
+        occupied.push({
+          x1: cx - 70 * invScale,
+          y1: cy - 40 * invScale,
+          x2: cx + 70 * invScale,
+          y2: cy + 20 * invScale,
+        });
         const [ax, ay] = projectPoint(evActiveBattle.attacker.origin);
-        occupied.push({ x1: ax - 55, y1: ay - 16, x2: ax + 55, y2: ay + 34 });
+        occupied.push({
+          x1: ax - 54 * invScale,
+          y1: ay - 16 * invScale,
+          x2: ax + 54 * invScale,
+          y2: ay + 34 * invScale,
+        });
         const [dx, dy] = projectPoint(evActiveBattle.defender.origin);
-        occupied.push({ x1: dx - 55, y1: dy - 16, x2: dx + 55, y2: dy + 34 });
+        occupied.push({
+          x1: dx - 54 * invScale,
+          y1: dy - 16 * invScale,
+          x2: dx + 54 * invScale,
+          y2: dy + 34 * invScale,
+        });
       }
       for (const route of ev.routes ?? []) {
         const pts = route.points.map(projectPoint);
         const mid = pts[Math.floor(pts.length / 2)];
         if (mid) {
-          const ry = ev.battle ? mid[1] + 18 : mid[1] - 12;
-          occupied.push({ x1: mid[0] - 90, y1: ry - 10, x2: mid[0] + 90, y2: ry + 10 });
+          const ry = ev.battle ? mid[1] + 18 * invScale : mid[1] - 12 * invScale;
+          occupied.push({
+            x1: mid[0] - 88 * invScale,
+            y1: ry - 10 * invScale,
+            x2: mid[0] + 88 * invScale,
+            y2: ry + 10 * invScale,
+          });
         }
       }
     }
 
-    const items: {
+    const rawEntries: {
       ev: HistoryEvent;
       marker: MapMarker;
       mx: number;
       my: number;
-      lx: number;
-      ly: number;
-      w: number;
-      shortText: string;
+      isFocused: boolean;
     }[] = [];
 
     for (const ev of eventsToShow) {
@@ -305,90 +352,178 @@ export function StoryMap({
           : [];
 
       for (const m of list) {
-        const [mx, my] = projectPoint(m.point);
-        occupied.push({ x1: mx - 11, y1: my - 11, x2: mx + 11, y2: my + 11 });
-      }
-    }
-
-    for (const ev of eventsToShow) {
-      const list =
-        (ev.markers ?? []).length > 0
-          ? ev.markers!
-          : !ev.battle
-          ? [
-              {
-                id: `${ev.id}-main`,
-                label: ev.title.split(':')[0],
-                point: ev.focus,
-                icon:
-                  ev.kind === 'act'
-                    ? ('scroll' as const)
-                    : ev.kind === 'empire'
-                    ? ('crown' as const)
-                    : ('spark' as const),
-                color: '#1d4ed8',
-              },
-            ]
-          : [];
-
-      for (const m of list) {
         const [rawMx, rawMy] = projectPoint(m.point);
-        const coLocated = items.filter(
-          (prev) => Math.hypot(prev.mx - rawMx, prev.my - rawMy) < 16
+        const coLocated = rawEntries.filter(
+          (prev) => Math.hypot(prev.mx - rawMx, prev.my - rawMy) < 15 * invScale
         ).length;
         const angle = coLocated * 2.2;
-        const mx = coLocated === 0 ? rawMx : rawMx + Math.cos(angle) * 14;
-        const my = coLocated === 0 ? rawMy : rawMy + Math.sin(angle) * 14;
-        const shortText =
-          m.label.length > 28 ? `${m.label.slice(0, 26)}…` : m.label;
-        const w = Math.max(54, Math.min(168, shortText.length * 5.5 + 16));
-        const h = 14;
-
-        const candidates: [number, number][] = [
-          [0, 19],
-          [0, -19],
-          [w / 2 + 14, 0],
-          [-(w / 2 + 14), 0],
-          [w / 2 + 10, 16],
-          [-(w / 2 + 10), 16],
-          [w / 2 + 10, -16],
-          [-(w / 2 + 10), -16],
-          [0, 34],
-          [0, -34],
-          [w / 2 + 24, -22],
-          [-(w / 2 + 24), 22],
-        ];
-
-        let chosen: [number, number] = candidates[0];
-        for (const [ox, oy] of candidates) {
-          const box: RectBox = {
-            x1: mx + ox - w / 2 - 2,
-            y1: my + oy - h / 2 - 2,
-            x2: mx + ox + w / 2 + 2,
-            y2: my + oy + h / 2 + 2,
-          };
-          if (!occupied.some((o) => boxesOverlap(box, o))) {
-            chosen = [ox, oy];
-            occupied.push(box);
-            break;
-          }
-        }
-
-        items.push({
+        const mx = coLocated === 0 ? rawMx : rawMx + Math.cos(angle) * 14 * invScale;
+        const my = coLocated === 0 ? rawMy : rawMy + Math.sin(angle) * 14 * invScale;
+        const r = 11.5 * invScale;
+        occupied.push({ x1: mx - r, y1: my - r, x2: mx + r, y2: my + r });
+        rawEntries.push({
           ev,
           marker: m,
           mx,
           my,
-          lx: mx + chosen[0],
-          ly: my + chosen[1],
-          w,
-          shortText,
+          isFocused: ev.id === selectedEv?.id && focusedMarkerId === m.id,
         });
       }
     }
 
+    const isCrowded = rawEntries.length >= 8 && zoom < 1.45;
+
+    // Order placement: focused pin first, then outer-rim pins outward-in from cluster center
+    const ordered = rawEntries
+      .map((entry) => {
+        const nearby = rawEntries.filter(
+          (other) => Math.hypot(other.mx - entry.mx, other.my - entry.my) < 130
+        );
+        const cx = nearby.reduce((s, o) => s + o.mx, 0) / (nearby.length || 1);
+        const cy = nearby.reduce((s, o) => s + o.my, 0) / (nearby.length || 1);
+        const distFromCluster = Math.hypot(entry.mx - cx, entry.my - cy);
+        const outAngle = Math.atan2(entry.my - cy, entry.mx - cx);
+        return { ...entry, clusterSize: nearby.length, distFromCluster, outAngle };
+      })
+      .sort((a, b) => {
+        if (a.isFocused !== b.isFocused) return a.isFocused ? -1 : 1;
+        return b.distFromCluster - a.distFromCluster;
+      });
+
+    const items: {
+      ev: HistoryEvent;
+      marker: MapMarker;
+      mx: number;
+      my: number;
+      lx: number;
+      ly: number;
+      w: number;
+      shortText: string;
+    }[] = [];
+
+    const hPill = 14;
+    const pad = 2.5 * invScale;
+
+    for (const entry of ordered) {
+      const { ev, marker, mx, my, isFocused, clusterSize, outAngle } = entry;
+      const shortText = compactMapLabel(marker.label, isCrowded && !isFocused);
+      const w = Math.max(54, Math.min(168, shortText.length * 5.45 + 16));
+      const sw = w * invScale;
+      const sh = hPill * invScale;
+
+      // Build candidate offsets across 4 concentric tiers, biased outward from cluster center
+      const bearings = 16;
+      const angleOrder = Array.from({ length: bearings }, (_, idx) => {
+        const a = (idx / bearings) * Math.PI * 2 - Math.PI;
+        const diff = Math.abs(Math.atan2(Math.sin(a - outAngle), Math.cos(a - outAngle)));
+        return { a, diff };
+      }).sort((a, b) => a.diff - b.diff);
+
+      const closeBase: [number, number][] = [
+        [0, 19 * invScale],
+        [0, -19 * invScale],
+        [(sw / 2 + 13 * invScale), 0],
+        [-(sw / 2 + 13 * invScale), 0],
+        [(sw / 2 + 9 * invScale), 15 * invScale],
+        [-(sw / 2 + 9 * invScale), 15 * invScale],
+        [(sw / 2 + 9 * invScale), -15 * invScale],
+        [-(sw / 2 + 9 * invScale), -15 * invScale],
+      ];
+
+      // Sort close candidates by alignment with outward vector if inside a cluster
+      const closeSorted =
+        clusterSize >= 3
+          ? [...closeBase].sort((p, q) => {
+              const ap = Math.abs(
+                Math.atan2(
+                  Math.sin(Math.atan2(p[1], p[0]) - outAngle),
+                  Math.cos(Math.atan2(p[1], p[0]) - outAngle)
+                )
+              );
+              const aq = Math.abs(
+                Math.atan2(
+                  Math.sin(Math.atan2(q[1], q[0]) - outAngle),
+                  Math.cos(Math.atan2(q[1], q[0]) - outAngle)
+                )
+              );
+              return ap - aq;
+            })
+          : closeBase;
+
+      const ringRadii = [34, 56, 82, 110, 140];
+      const candidates: [number, number][] = [...closeSorted];
+      for (const rBase of ringRadii) {
+        for (const { a } of angleOrder) {
+          const rx = (rBase + sw * 0.34) * invScale * Math.cos(a);
+          const ry = rBase * invScale * Math.sin(a);
+          candidates.push([rx, ry]);
+        }
+      }
+
+      let chosen: [number, number] | null = null;
+      let chosenBox: RectBox | null = null;
+      let bestPenalty = Infinity;
+
+      for (let ci = 0; ci < candidates.length; ci++) {
+        const [ox, oy] = candidates[ci];
+        const lx = mx + ox;
+        const ly = my + oy;
+        // Keep pills inside comfortable visible map region (avoid top HUD & outer off-screen clips)
+        if (lx - sw / 2 < 235 || lx + sw / 2 > VIEW_W - 12 || ly - sh / 2 < 48 || ly + sh / 2 > VIEW_H - 18) {
+          continue;
+        }
+        const box: RectBox = {
+          x1: lx - sw / 2 - pad,
+          y1: ly - sh / 2 - pad,
+          x2: lx + sw / 2 + pad,
+          y2: ly + sh / 2 + pad,
+        };
+
+        let overlap = 0;
+        for (const o of occupied) {
+          if (boxesOverlap(box, o)) {
+            overlap += boxOverlapArea(box, o);
+          }
+        }
+        if (overlap === 0) {
+          chosen = [ox, oy];
+          chosenBox = box;
+          break;
+        }
+        const penalty = overlap * 10 + Math.hypot(ox, oy) * 0.15;
+        if (penalty < bestPenalty) {
+          bestPenalty = penalty;
+          chosen = [ox, oy];
+          chosenBox = box;
+        }
+      }
+
+      if (!chosen || !chosenBox) {
+        const [ox, oy] = candidates[0];
+        chosen = [ox, oy];
+        chosenBox = {
+          x1: mx + ox - sw / 2 - pad,
+          y1: my + oy - sh / 2 - pad,
+          x2: mx + ox + sw / 2 + pad,
+          y2: my + oy + sh / 2 + pad,
+        };
+      }
+
+      occupied.push(chosenBox);
+      items.push({
+        ev,
+        marker,
+        mx,
+        my,
+        lx: mx + chosen[0],
+        ly: my + chosen[1],
+        w,
+        shortText,
+      });
+    }
+
     return items;
-  }, [visibleEvents, selectedEv, showAllSimultaneous, focusedSubBattleId, projection]);
+  }, [visibleEvents, selectedEv, showAllSimultaneous, focusedSubBattleId, focusedMarkerId, invScale, zoom, projection]);
 
   // Smooth Auto-Focus Camera (#1): glide camera to keep focused event/site/route/sub-battle centered cleanly
   useEffect(() => {
@@ -485,13 +620,6 @@ export function StoryMap({
     setZoom(1);
     setPan({ x: 0, y: 0 });
   };
-
-  const vbW = VIEW_W / zoom;
-  const vbH = VIEW_H / zoom;
-  const vbX = (VIEW_W - vbW) / 2 - pan.x;
-  const vbY = (VIEW_H - vbH) / 2 - pan.y;
-
-  const invScale = Math.max(0.55, Math.min(1.05, 1 / Math.pow(zoom, 0.45)));
 
   return (
     <div className="map-stage">
@@ -853,102 +981,125 @@ export function StoryMap({
           )}
         </g>
 
-        {/* Site / Hub / Act Markers with Collision-Free Labels */}
+        {/* Site / Hub / Act Markers with Collision-Free Labels (hovered/focused rendered on top) */}
         <g>
-          {placedMarkers.map(({ ev, marker, mx, my, lx, ly, w, shortText }) => {
-            const isSelectedEvent = ev.id === selectedEv?.id;
-            const isFocusedMarker =
-              isSelectedEvent && focusedMarkerId === marker.id;
-            const color = marker.color || '#1d4ed8';
-            const studied = studiedIds.has(ev.id);
-            const markerKey = `${ev.id}-${marker.id}`;
-            const showLabel =
-              !recallMode &&
-              (isFocusedMarker ||
-                hoveredMarkerKey === markerKey ||
-                isSelectedEvent);
-            const distFromPin = Math.hypot(lx - mx, ly - my);
+          {[...placedMarkers]
+            .sort((a, b) => {
+              const aKey = `${a.ev.id}-${a.marker.id}`;
+              const bKey = `${b.ev.id}-${b.marker.id}`;
+              const aHot =
+                (a.ev.id === selectedEv?.id && focusedMarkerId === a.marker.id) ||
+                hoveredMarkerKey === aKey
+                  ? 1
+                  : 0;
+              const bHot =
+                (b.ev.id === selectedEv?.id && focusedMarkerId === b.marker.id) ||
+                hoveredMarkerKey === bKey
+                  ? 1
+                  : 0;
+              return aHot - bHot;
+            })
+            .map(({ ev, marker, mx, my, lx, ly, w, shortText }) => {
+              const isSelectedEvent = ev.id === selectedEv?.id;
+              const isFocusedMarker =
+                isSelectedEvent && focusedMarkerId === marker.id;
+              const isHot = isFocusedMarker || hoveredMarkerKey === `${ev.id}-${marker.id}`;
+              const displayLabel = isHot
+                ? marker.label.length > 34
+                  ? `${marker.label.slice(0, 32)}…`
+                  : marker.label
+                : shortText;
+              const pillW = isHot ? Math.max(w, Math.min(200, displayLabel.length * 5.6 + 18)) : w;
+              const color = marker.color || '#1d4ed8';
+              const studied = studiedIds.has(ev.id);
+              const markerKey = `${ev.id}-${marker.id}`;
+              const showLabel =
+                !recallMode &&
+                (isFocusedMarker ||
+                  hoveredMarkerKey === markerKey ||
+                  isSelectedEvent);
+              const distFromPin = Math.hypot(lx - mx, ly - my);
 
-            return (
-              <g
-                key={markerKey}
-                data-interactive="true"
-                className="map-clickable"
-                onMouseEnter={() => setHoveredMarkerKey(markerKey)}
-                onMouseLeave={() => setHoveredMarkerKey(null)}
-                onClick={() => onSelectMarker(ev, marker.id)}
-              >
-                <title>
-                  {recallMode
-                    ? 'Click to reveal site details'
-                    : `${marker.label}${marker.sublabel ? ` — ${marker.sublabel}` : ''} (click for detail)`}
-                </title>
+              return (
+                <g
+                  key={markerKey}
+                  data-interactive="true"
+                  className="map-clickable"
+                  onMouseEnter={() => setHoveredMarkerKey(markerKey)}
+                  onMouseLeave={() => setHoveredMarkerKey(null)}
+                  onClick={() => onSelectMarker(ev, marker.id)}
+                >
+                  <title>
+                    {recallMode
+                      ? 'Click to reveal site details'
+                      : `${marker.label}${marker.sublabel ? ` — ${marker.sublabel}` : ''} (click for detail)`}
+                  </title>
 
-                {/* Thin leader line if label was pushed outside default spot */}
-                {showLabel && distFromPin > 24 && (
-                  <line
-                    x1={mx}
-                    y1={my}
-                    x2={lx}
-                    y2={ly}
-                    stroke={color}
-                    strokeWidth={0.9}
-                    strokeDasharray="2 2"
-                    opacity={0.65}
-                  />
-                )}
-
-                <g transform={`translate(${mx}, ${my}) scale(${invScale})`}>
-                  {isFocusedMarker && (
-                    <circle r={19} fill={color} fillOpacity={0.22} className="pulse-ring" />
-                  )}
-                  <circle
-                    r={isFocusedMarker ? 12.5 : 10}
-                    fill={
-                      isFocusedMarker
-                        ? isDark
-                          ? '#2e1f08'
-                          : '#fef3c7'
-                        : isDark
-                        ? '#101013'
-                        : '#fffaf0'
-                    }
-                    stroke={isFocusedMarker ? '#f59e0b' : studied ? '#10b981' : color}
-                    strokeWidth={isFocusedMarker ? 2.8 : 2}
-                    filter="url(#cardShadow)"
-                  />
-                  <text y={3.8} textAnchor="middle" fontSize={isFocusedMarker ? 11.5 : 9.8}>
-                    {markerGlyph(marker.icon)}
-                  </text>
-                </g>
-
-                {showLabel && (
-                  <g transform={`translate(${lx}, ${ly}) scale(${invScale})`}>
-                    <rect
-                      x={-w / 2}
-                      y={-7.5}
-                      width={w}
-                      height={14}
-                      rx={6}
-                      fill={isFocusedMarker ? '#b45309' : isDark ? '#09090b' : '#1e293b'}
-                      fillOpacity={0.96}
-                      stroke={isFocusedMarker ? '#fef08a' : color}
-                      strokeWidth={isDark ? 1.2 : 0.9}
+                  {/* Thin curved/clean leader line whenever label sits outside immediate pin */}
+                  {showLabel && distFromPin > 22 * invScale && (
+                    <line
+                      x1={mx}
+                      y1={my}
+                      x2={lx}
+                      y2={ly}
+                      stroke={color}
+                      strokeWidth={1.0 * invScale}
+                      strokeDasharray={distFromPin > 42 * invScale ? '2.5 2' : undefined}
+                      opacity={isHot ? 0.92 : 0.68}
                     />
-                    <text
-                      y={2.5}
-                      textAnchor="middle"
-                      fontSize={8.5}
-                      fontWeight={700}
-                      fill="#ffffff"
-                    >
-                      {shortText}
+                  )}
+
+                  <g transform={`translate(${mx}, ${my}) scale(${invScale})`}>
+                    {isFocusedMarker && (
+                      <circle r={19} fill={color} fillOpacity={0.22} className="pulse-ring" />
+                    )}
+                    <circle
+                      r={isFocusedMarker ? 12.5 : 10}
+                      fill={
+                        isFocusedMarker
+                          ? isDark
+                            ? '#2e1f08'
+                            : '#fef3c7'
+                          : isDark
+                          ? '#101013'
+                          : '#fffaf0'
+                      }
+                      stroke={isFocusedMarker ? '#f59e0b' : studied ? '#10b981' : color}
+                      strokeWidth={isFocusedMarker ? 2.8 : 2}
+                      filter="url(#cardShadow)"
+                    />
+                    <text y={3.8} textAnchor="middle" fontSize={isFocusedMarker ? 11.5 : 9.8}>
+                      {markerGlyph(marker.icon)}
                     </text>
                   </g>
-                )}
-              </g>
-            );
-          })}
+
+                  {showLabel && (
+                    <g transform={`translate(${lx}, ${ly}) scale(${invScale})`}>
+                      <rect
+                        x={-pillW / 2}
+                        y={-7.5}
+                        width={pillW}
+                        height={14}
+                        rx={6}
+                        fill={isFocusedMarker ? '#b45309' : isDark ? '#09090b' : '#1e293b'}
+                        fillOpacity={0.96}
+                        stroke={isFocusedMarker ? '#fef08a' : color}
+                        strokeWidth={isDark ? 1.2 : 0.9}
+                      />
+                      <text
+                        y={2.5}
+                        textAnchor="middle"
+                        fontSize={8.5}
+                        fontWeight={700}
+                        fill="#ffffff"
+                      >
+                        {displayLabel}
+                      </text>
+                    </g>
+                  )}
+                </g>
+              );
+            })}
         </g>
 
         {/* Background Simultaneous Event Anchor Pips (rendered above markers so always clickable!) */}
