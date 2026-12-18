@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowRight,
   BookMarked,
+  BookOpen,
   Check,
   CheckCircle2,
   Copy,
@@ -8,6 +11,7 @@ import {
   Eye,
   EyeOff,
   Filter,
+  Menu,
   Moon,
   RotateCcw,
   Search,
@@ -19,6 +23,9 @@ import { ALL_EVENTS, ERA_META, TIME_SLICES } from './data/timelineData';
 import { StoryMap } from './components/StoryMap';
 import { EventReaderDrawer } from './components/EventReaderDrawer';
 import { TimelineBar } from './components/TimelineBar';
+import { MobileMenuDrawer } from './components/MobileMenuDrawer';
+import { MobilePlaceSheet } from './components/MobilePlaceSheet';
+import { useIsMobile } from './hooks/useIsMobile';
 import { assetUrl } from './utils/assetUrl';
 import { buildEventStudyPrompt, copyTextToClipboard } from './utils/studyPrompt';
 import type { EventKind, ExamTag, HistoryEvent } from './types';
@@ -106,6 +113,14 @@ export function App() {
   const [onlyUnstudied, setOnlyUnstudied] = useState(false);
   const [studiedIds, setStudiedIds] = useState<Set<string>>(() => loadStudied());
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
+  const isMobile = useIsMobile();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileAutoFollow, setMobileAutoFollow] = useState(true);
+  const [mobileShowGeoExtras, setMobileShowGeoExtras] = useState(true);
+  const [mobileAncientNamesOverride, setMobileAncientNamesOverride] = useState<boolean | null>(null);
+  const [mobileShowStateBorders, setMobileShowStateBorders] = useState(true);
+  const [mobileShowAllPins, setMobileShowAllPins] = useState(false);
+  const [mobileSheet, setMobileSheet] = useState<'none' | 'overview' | 'marker' | 'route' | 'battle'>('none');
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const hudControlsRef = useRef<HTMLDivElement | null>(null);
@@ -252,6 +267,7 @@ export function App() {
       setFocusedMarkerId(null);
       setFocusedRouteIndex(null);
       setFocusedSubBattleId(null);
+      setMobileSheet('none');
     },
     [filteredSlices]
   );
@@ -264,9 +280,11 @@ export function App() {
       setFocusedMarkerId(null);
       setFocusedRouteIndex(null);
       setFocusedSubBattleId(null);
-      setDrawerOpen(true);
+      if (!isMobile) {
+        setDrawerOpen(true);
+      }
     },
-    [filteredSlices]
+    [filteredSlices, isMobile]
   );
 
   const handleSelectMarker = useCallback(
@@ -277,9 +295,14 @@ export function App() {
       setFocusedMarkerId(markerId);
       setFocusedRouteIndex(null);
       setFocusedSubBattleId(null);
-      setDrawerOpen(true);
+      if (isMobile) {
+        const hasRealMarker = ev.markers?.some((m) => m.id === markerId);
+        setMobileSheet(hasRealMarker ? 'marker' : 'overview');
+      } else {
+        setDrawerOpen(true);
+      }
     },
-    [filteredSlices]
+    [filteredSlices, isMobile]
   );
 
   const handleSelectRoute = useCallback(
@@ -290,9 +313,13 @@ export function App() {
       setFocusedRouteIndex(routeIndex);
       setFocusedMarkerId(null);
       setFocusedSubBattleId(null);
-      setDrawerOpen(true);
+      if (isMobile) {
+        setMobileSheet('route');
+      } else {
+        setDrawerOpen(true);
+      }
     },
-    [filteredSlices]
+    [filteredSlices, isMobile]
   );
 
   const handleSelectSubBattle = useCallback(
@@ -303,9 +330,30 @@ export function App() {
       setFocusedSubBattleId(subBattleId);
       setFocusedMarkerId(null);
       setFocusedRouteIndex(null);
-      setDrawerOpen(true);
+      if (isMobile) {
+        setMobileSheet('battle');
+      } else {
+        setDrawerOpen(true);
+      }
     },
-    [filteredSlices]
+    [filteredSlices, isMobile]
+  );
+
+  const handleSelectBattle = useCallback(
+    (ev: HistoryEvent) => {
+      const sIdx = filteredSlices.findIndex((s) => s.id === ev.sliceId);
+      if (sIdx !== -1) setSliceIndex(sIdx);
+      setSelectedEventId(ev.id);
+      setFocusedMarkerId(null);
+      setFocusedRouteIndex(null);
+      setFocusedSubBattleId(null);
+      if (isMobile) {
+        setMobileSheet('battle');
+      } else {
+        setDrawerOpen(true);
+      }
+    },
+    [filteredSlices, isMobile]
   );
 
   const handleFilterChangeReset = useCallback(() => {
@@ -314,19 +362,25 @@ export function App() {
     setFocusedMarkerId(null);
     setFocusedRouteIndex(null);
     setFocusedSubBattleId(null);
+    setMobileSheet('none');
   }, []);
 
   const stepEvent = useCallback(
-    (delta: number) => {
+    (delta: number, keepMobileOverview = false) => {
       if (flatFilteredEvents.length === 0) return;
       const nextIdx =
         currentFlatIdx === -1
           ? 0
           : Math.max(0, Math.min(flatFilteredEvents.length - 1, currentFlatIdx + delta));
       const target = flatFilteredEvents[nextIdx];
-      if (target) handleSelectEvent(target);
+      if (target) {
+        handleSelectEvent(target);
+        if (isMobile && !keepMobileOverview) {
+          setMobileSheet('none');
+        }
+      }
     },
-    [flatFilteredEvents, currentFlatIdx, handleSelectEvent]
+    [flatFilteredEvents, currentFlatIdx, handleSelectEvent, isMobile]
   );
 
   const toggleStudied = useCallback((id: string) => {
@@ -444,25 +498,59 @@ export function App() {
     ? Math.round((studiedIds.size / ALL_EVENTS.length) * 100)
     : 0;
 
-  return (
-    <div className="atlas-shell" data-theme={theme}>
-      {/* Slim Single-Row Top Navigation & Filter Bar */}
-      <header className="top-hud">
-        <div className="brand-block">
-          <div className="brand-emblem">
-            <img
-              src={assetUrl('/gandhi-laser.jpg')}
-              alt="History"
-              className="brand-emblem-img"
-            />
-          </div>
-          <div className="brand-text">
-            <h1>History</h1>
-            <span className="brand-sub">APPSC G1 • G2 • SSC CGL</span>
-          </div>
-        </div>
+  const focusedMarkerObj =
+    selectedEvent && focusedMarkerId
+      ? selectedEvent.markers?.find((m) => m.id === focusedMarkerId) ?? null
+      : null;
+  const focusedRouteObj =
+    selectedEvent && focusedRouteIndex !== null && selectedEvent.routes?.[focusedRouteIndex]
+      ? selectedEvent.routes[focusedRouteIndex]
+      : null;
 
-        <div className="hud-controls" ref={hudControlsRef}>
+  const mobileShowAncientNames = mobileAncientNamesOverride ?? currentSlice.era === 'ancient';
+
+  return (
+    <div className={`atlas-shell ${isMobile ? 'is-mobile' : ''}`} data-theme={theme}>
+      {/* Slim Top Navigation & Filter Bar (Mobile shows ONLY Hamburger + clean Event Title; Desktop unchanged) */}
+      <header className="top-hud">
+        {isMobile ? (
+          <div className="mobile-top-bar">
+            <button
+              type="button"
+              className={`mobile-menu-trigger ${activeFilterCount > 0 ? 'has-filters' : ''}`}
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open timeline selector and menu"
+              title="Timeline, Filters & Controls"
+            >
+              <Menu size={20} />
+              {activeFilterCount > 0 && <span className="mobile-filter-dot" />}
+            </button>
+            <div className="mobile-top-title">
+              {selectedEvent
+                ? recallMode
+                  ? 'Recall Mode'
+                  : selectedEvent.title
+                : 'History'}
+            </div>
+          </div>
+        ) : (
+          <div className="brand-block">
+            <div className="brand-emblem">
+              <img
+                src={assetUrl('/gandhi-laser.jpg')}
+                alt="History"
+                className="brand-emblem-img"
+              />
+            </div>
+            <div className="brand-text">
+              <h1>History</h1>
+              <span className="brand-sub">APPSC G1 • G2 • SSC CGL</span>
+            </div>
+          </div>
+        )}
+
+        {!isMobile && (
+          <div className="hud-controls" ref={hudControlsRef}>
           <div className="search-box">
             <Search size={14} />
             <input
@@ -699,28 +787,66 @@ export function App() {
             />
           </div>
 
-          <button
-            type="button"
-            className="hud-pill-btn theme-toggle-btn"
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          >
-            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
-          </button>
-        </div>
+            <button
+              type="button"
+              className="hud-pill-btn theme-toggle-btn"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        )}
       </header>
+
+      {/* Mobile Hidden Input for JSON Backup Import */}
+      {isMobile && (
+        <input
+          ref={importInputRef}
+          type="file"
+          accept=".json,application/json"
+          style={{ display: 'none' }}
+          onChange={handleImportProgress}
+        />
+      )}
 
       {/* Main Split Workspace: Interactive Map + Simultaneous Events Overlay + Reader Drawer */}
       <main
         className={`workspace ${
-          drawerOpen ? (drawerHalf ? 'with-drawer drawer-half' : 'with-drawer') : 'map-only'
+          !isMobile && drawerOpen ? (drawerHalf ? 'with-drawer drawer-half' : 'with-drawer') : 'map-only'
         }`}
       >
         <div className="map-pane">
-          {/* Active Era + Simultaneous Events Floating Card */}
-          <div className="era-hud-card">
+          {/* Mobile shows clean map only (empty-filter fallback only if 0 matches); Desktop shows era-hud-card */}
+          {isMobile ? (
+            !hasMatches ? (
+              <div className="mobile-empty-overlay">
+                <div className="empty-filter-state">
+                  <h2 className="era-hud-title">No matching events</h2>
+                  <p className="era-hud-summary">
+                    No battles, sites, or rulers matched your current search or filters.
+                  </p>
+                  <button
+                    type="button"
+                    className="tl-btn"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setExamFilter('ALL');
+                      setKindFilter('ALL');
+                      setOnlyUnstudied(false);
+                      handleFilterChangeReset();
+                    }}
+                  >
+                    Reset Filters & Search
+                  </button>
+                </div>
+              </div>
+            ) : null
+          ) : (
+            /* Active Era + Simultaneous Events Floating Card (Desktop) */
+            <div className="era-hud-card">
             {!hasMatches ? (
               <div className="empty-filter-state">
                 <div className="era-hud-head">
@@ -816,6 +942,7 @@ export function App() {
               </>
             )}
           </div>
+          )}
 
           <StoryMap
             slice={currentSlice}
@@ -827,13 +954,20 @@ export function App() {
             studiedIds={studiedIds}
             recallMode={recallMode}
             theme={theme}
+            isMobile={isMobile}
+            mobileAutoFollow={mobileAutoFollow}
+            mobileShowGeoExtras={mobileShowGeoExtras}
+            mobileShowAncientNames={mobileShowAncientNames}
+            mobileShowStateBorders={mobileShowStateBorders}
+            mobileShowAllPins={mobileShowAllPins}
             onSelectEvent={handleSelectEvent}
             onSelectMarker={handleSelectMarker}
             onSelectRoute={handleSelectRoute}
             onSelectSubBattle={handleSelectSubBattle}
+            onSelectBattle={handleSelectBattle}
           />
 
-          {!drawerOpen && selectedEvent && (
+          {!isMobile && !drawerOpen && selectedEvent && (
             <button
               type="button"
               className="reopen-drawer-btn"
@@ -844,7 +978,7 @@ export function App() {
           )}
         </div>
 
-        {drawerOpen && (
+        {!isMobile && drawerOpen && (
           <EventReaderDrawer
             event={selectedEvent}
             focusedMarkerId={focusedMarkerId}
@@ -886,15 +1020,176 @@ export function App() {
         )}
       </main>
 
-      {/* Bottom Chronological Timeline */}
-      <TimelineBar
-        slices={filteredSlices}
-        currentIndex={safeSliceIndex}
-        studiedIds={studiedIds}
-        isPlaying={isPlaying}
-        onSelectSlice={handleSelectSlice}
-        onTogglePlay={() => setIsPlaying((p) => !p)}
-      />
+      {/* Mobile Bottom Action Bar (Full Era Overview + Next Event right on the map page) */}
+      {isMobile ? (
+        <nav className="mobile-bottom-bar" aria-label="Event navigation">
+          <button
+            type="button"
+            className="mobile-nav-icon-btn"
+            disabled={currentFlatIdx <= 0}
+            onClick={() => stepEvent(-1)}
+            aria-label="Previous Event"
+            title="Previous Event"
+          >
+            <ArrowLeft size={18} />
+          </button>
+
+          <button
+            type="button"
+            className="mobile-overview-btn"
+            disabled={!selectedEvent}
+            onClick={() => setMobileSheet('overview')}
+          >
+            <BookOpen size={16} />
+            <span>Show Full Era Overview</span>
+          </button>
+
+          <button
+            type="button"
+            className="mobile-next-btn"
+            disabled={currentFlatIdx === -1 || currentFlatIdx >= flatFilteredEvents.length - 1}
+            onClick={() => stepEvent(1)}
+          >
+            <span>Next Event</span>
+            <ArrowRight size={16} />
+          </button>
+        </nav>
+      ) : (
+        /* Bottom Chronological Timeline (Desktop) */
+        <TimelineBar
+          slices={filteredSlices}
+          currentIndex={safeSliceIndex}
+          studiedIds={studiedIds}
+          isPlaying={isPlaying}
+          onSelectSlice={handleSelectSlice}
+          onTogglePlay={() => setIsPlaying((p) => !p)}
+        />
+      )}
+
+      {/* Mobile Focused Place / Route / Battle Sheet */}
+      {isMobile &&
+        selectedEvent &&
+        (mobileSheet === 'marker' || mobileSheet === 'route' || mobileSheet === 'battle') && (
+          <MobilePlaceSheet
+            event={selectedEvent}
+            mode={mobileSheet}
+            marker={focusedMarkerObj}
+            route={focusedRouteObj}
+            focusedSubBattleId={focusedSubBattleId}
+            onSelectSubBattle={(sbId) => {
+              setFocusedSubBattleId(sbId);
+            }}
+            onClose={() => {
+              setMobileSheet('none');
+            }}
+          />
+        )}
+
+      {/* Mobile Full Era Overview Reader Overlay */}
+      {isMobile && mobileSheet === 'overview' && (
+        <div className="mobile-reader-modal" role="dialog" aria-modal="true" aria-label="Full Era Overview">
+          <EventReaderDrawer
+            event={selectedEvent}
+            focusedMarkerId={focusedMarkerId}
+            focusedRouteIndex={focusedRouteIndex}
+            focusedSubBattleId={focusedSubBattleId}
+            recallMode={recallMode}
+            isStudied={selectedEvent ? studiedIds.has(selectedEvent.id) : false}
+            onToggleStudied={toggleStudied}
+            onSelectMarker={(mId) => {
+              setFocusedMarkerId(mId);
+              setFocusedRouteIndex(null);
+              setFocusedSubBattleId(null);
+            }}
+            onSelectRoute={(rIdx) => {
+              setFocusedRouteIndex(rIdx);
+              setFocusedMarkerId(null);
+              setFocusedSubBattleId(null);
+            }}
+            onSelectSubBattle={(sbId) => {
+              setFocusedSubBattleId(sbId);
+              setFocusedMarkerId(null);
+              setFocusedRouteIndex(null);
+            }}
+            onPrevEvent={() => stepEvent(-1, true)}
+            onNextEvent={() => stepEvent(1, true)}
+            hasPrevEvent={currentFlatIdx > 0}
+            hasNextEvent={
+              currentFlatIdx !== -1 && currentFlatIdx < flatFilteredEvents.length - 1
+            }
+            eventPositionLabel={
+              currentFlatIdx !== -1 ? `${currentFlatIdx + 1} / ${flatFilteredEvents.length}` : undefined
+            }
+            isPromptCopied={selectedEvent ? copiedPromptId === selectedEvent.id : false}
+            onCopyPrompt={selectedEvent ? () => void handleCopyPrompt(selectedEvent) : undefined}
+            isMobile
+            onClose={() => setMobileSheet('none')}
+          />
+        </div>
+      )}
+
+      {/* Mobile Hamburger Menu (Timeline Selector + Search + Filters + Map/Study Options) */}
+      {isMobile && (
+        <MobileMenuDrawer
+          open={mobileMenuOpen}
+          onClose={() => setMobileMenuOpen(false)}
+          slices={filteredSlices}
+          currentSliceIndex={safeSliceIndex}
+          selectedEvent={selectedEvent}
+          isCurrentStudied={selectedEvent ? studiedIds.has(selectedEvent.id) : false}
+          onToggleCurrentStudied={() => {
+            if (selectedEvent) toggleStudied(selectedEvent.id);
+          }}
+          onSelectEvent={handleSelectEvent}
+          studiedIds={studiedIds}
+          isPlaying={isPlaying}
+          onSelectSlice={handleSelectSlice}
+          onTogglePlay={() => setIsPlaying((p) => !p)}
+          searchQuery={searchQuery}
+          onChangeSearch={(q) => {
+            setSearchQuery(q);
+            handleFilterChangeReset();
+          }}
+          examFilter={examFilter}
+          kindFilter={kindFilter}
+          onlyUnstudied={onlyUnstudied}
+          onChangeExamFilter={(f) => {
+            setExamFilter(f);
+            handleFilterChangeReset();
+          }}
+          onChangeKindFilter={(k) => {
+            setKindFilter(k);
+            handleFilterChangeReset();
+          }}
+          onChangeOnlyUnstudied={(v) => {
+            setOnlyUnstudied(v);
+            handleFilterChangeReset();
+          }}
+          onResetFilters={() => {
+            setSearchQuery('');
+            setExamFilter('ALL');
+            setKindFilter('ALL');
+            setOnlyUnstudied(false);
+            handleFilterChangeReset();
+          }}
+          recallMode={recallMode}
+          onToggleRecall={() => setRecallMode((v) => !v)}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+          autoFollow={mobileAutoFollow}
+          onToggleAutoFollow={() => setMobileAutoFollow((v) => !v)}
+          showGeoExtras={mobileShowGeoExtras}
+          onToggleGeoExtras={() => setMobileShowGeoExtras((v) => !v)}
+          showAncientNames={mobileShowAncientNames}
+          onToggleAncientNames={() => setMobileAncientNamesOverride(!mobileShowAncientNames)}
+          showStateBorders={mobileShowStateBorders}
+          onToggleStateBorders={() => setMobileShowStateBorders((v) => !v)}
+          showAllPins={mobileShowAllPins}
+          onToggleShowAllPins={() => setMobileShowAllPins((v) => !v)}
+          onExportProgress={exportProgress}
+          onTriggerImport={() => importInputRef.current?.click()}
+        />
+      )}
     </div>
   );
 }

@@ -41,6 +41,7 @@ interface EventReaderDrawerProps {
   onToggleDrawerHalf?: () => void;
   isPromptCopied?: boolean;
   onCopyPrompt?: () => void;
+  isMobile?: boolean;
   onClose: () => void;
 }
 
@@ -73,6 +74,7 @@ export function EventReaderDrawer({
   onToggleDrawerHalf,
   isPromptCopied = false,
   onCopyPrompt,
+  isMobile = false,
   onClose,
 }: EventReaderDrawerProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -117,50 +119,65 @@ export function EventReaderDrawer({
   const hasMapPoints = (event.markers?.length ?? 0) > 0 || (event.routes?.length ?? 0) > 0;
 
   return (
-    <aside className="reader-drawer">
-      {/* Sticky Drawer Header */}
-      <div className="drawer-topbar">
-        <div className="drawer-badges">
-          <span className="kind-pill">{KIND_LABELS[event.kind]}</span>
-          <span className="year-pill">{event.yearLabel}</span>
-          {event.exams.map((ex) => (
-            <span key={ex} className={`exam-pill exam-${ex.toLowerCase()}`}>
-              {ex}
-            </span>
-          ))}
-        </div>
-        <div className="drawer-topbar-actions">
-          {onCopyPrompt && (
-            <button
-              type="button"
-              className={`drawer-width-btn ${isPromptCopied ? 'copied' : ''}`}
-              onClick={onCopyPrompt}
-              title={
-                isPromptCopied
-                  ? 'AI summary prompt copied!'
-                  : 'Copy short illustrated summary prompt (ChatGPT / Gemini / Claude)'
-              }
-            >
-              {isPromptCopied ? <Check size={13} /> : <Copy size={13} />}
-              <span>{isPromptCopied ? 'Copied' : 'Prompt'}</span>
-            </button>
-          )}
-          {onToggleDrawerHalf && (
-            <button
-              type="button"
-              className={`drawer-width-btn ${drawerHalf ? 'active' : ''}`}
-              onClick={onToggleDrawerHalf}
-              title={drawerHalf ? 'Restore normal panel width' : 'Expand panel to half screen (50%)'}
-            >
-              {drawerHalf ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-              <span>{drawerHalf ? 'Standard' : '50% View'}</span>
-            </button>
-          )}
-          <button type="button" className="icon-close" onClick={onClose} title="Close panel">
+    <aside className={`reader-drawer ${isMobile ? 'mobile-reader-overlay' : ''}`}>
+      {/* Sticky Drawer Header (Desktop shows badges & actions; Mobile shows clean Close bar only) */}
+      {isMobile ? (
+        <div className="drawer-topbar mobile-overview-topbar">
+          <span className="mobile-overview-head-title">Full Era Overview</span>
+          <button
+            type="button"
+            className="mobile-sheet-close"
+            onClick={onClose}
+            aria-label="Close Full Era Overview"
+          >
             <X size={18} />
+            <span>Close</span>
           </button>
         </div>
-      </div>
+      ) : (
+        <div className="drawer-topbar">
+          <div className="drawer-badges">
+            <span className="kind-pill">{KIND_LABELS[event.kind]}</span>
+            <span className="year-pill">{event.yearLabel}</span>
+            {event.exams.map((ex) => (
+              <span key={ex} className={`exam-pill exam-${ex.toLowerCase()}`}>
+                {ex}
+              </span>
+            ))}
+          </div>
+          <div className="drawer-topbar-actions">
+            {onCopyPrompt && (
+              <button
+                type="button"
+                className={`drawer-width-btn ${isPromptCopied ? 'copied' : ''}`}
+                onClick={onCopyPrompt}
+                title={
+                  isPromptCopied
+                    ? 'AI summary prompt copied!'
+                    : 'Copy short illustrated summary prompt (ChatGPT / Gemini / Claude)'
+                }
+              >
+                {isPromptCopied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{isPromptCopied ? 'Copied' : 'Prompt'}</span>
+              </button>
+            )}
+            {onToggleDrawerHalf && (
+              <button
+                type="button"
+                className={`drawer-width-btn ${drawerHalf ? 'active' : ''}`}
+                onClick={onToggleDrawerHalf}
+                title={drawerHalf ? 'Restore normal panel width' : 'Expand panel to half screen (50%)'}
+              >
+                {drawerHalf ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+                <span>{drawerHalf ? 'Standard' : '50% View'}</span>
+              </button>
+            )}
+            <button type="button" className="icon-close" onClick={onClose} title="Close panel">
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Scrollable Body */}
       <div className="drawer-scroll" ref={scrollRef}>
@@ -236,8 +253,8 @@ export function EventReaderDrawer({
             : event.teaser}
         </p>
 
-        {/* Interactive Site & Route Explorer Strip */}
-        {hasMapPoints && (
+        {/* Interactive Site & Route Explorer Strip (Desktop) */}
+        {!isMobile && hasMapPoints && (
           <div className="explorer-box">
             <div className="explorer-title">
               <Compass size={14} />
@@ -441,44 +458,46 @@ export function EventReaderDrawer({
         </section>
       </div>
 
-      {/* Sticky Drawer Footer: Progress + Prev/Next Event */}
-      <div className="drawer-footer">
-        <button
-          type="button"
-          className={`studied-btn ${isStudied ? 'done' : ''}`}
-          onClick={() => onToggleStudied(event.id)}
-        >
-          {isStudied ? <CheckCircle2 size={16} /> : <Circle size={16} />}
-          <span>{isStudied ? 'Studied' : 'Mark Studied'}</span>
-        </button>
-
-        {eventPositionLabel && (
-          <span className="drawer-pos-pill" title="Current event position in filtered list">
-            {eventPositionLabel}
-          </span>
-        )}
-
-        <div className="nav-pair">
+      {/* Sticky Drawer Footer: Progress + Prev/Next Event (Desktop only; Mobile keeps view pure) */}
+      {!isMobile && (
+        <div className="drawer-footer">
           <button
             type="button"
-            className="nav-btn"
-            disabled={!hasPrevEvent}
-            onClick={onPrevEvent}
+            className={`studied-btn ${isStudied ? 'done' : ''}`}
+            onClick={() => onToggleStudied(event.id)}
           >
-            <ArrowLeft size={15} />
-            <span>Prev Event</span>
+            {isStudied ? <CheckCircle2 size={16} /> : <Circle size={16} />}
+            <span>{isStudied ? 'Studied' : 'Mark Studied'}</span>
           </button>
-          <button
-            type="button"
-            className="nav-btn primary"
-            disabled={!hasNextEvent}
-            onClick={onNextEvent}
-          >
-            <span>Next Event</span>
-            <ArrowRight size={15} />
-          </button>
+
+          {eventPositionLabel && (
+            <span className="drawer-pos-pill" title="Current event position in filtered list">
+              {eventPositionLabel}
+            </span>
+          )}
+
+          <div className="nav-pair">
+            <button
+              type="button"
+              className="nav-btn"
+              disabled={!hasPrevEvent}
+              onClick={onPrevEvent}
+            >
+              <ArrowLeft size={15} />
+              <span>Prev Event</span>
+            </button>
+            <button
+              type="button"
+              className="nav-btn primary"
+              disabled={!hasNextEvent}
+              onClick={onNextEvent}
+            >
+              <span>Next Event</span>
+              <ArrowRight size={15} />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </aside>
   );
 }

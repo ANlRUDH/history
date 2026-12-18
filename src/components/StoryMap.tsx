@@ -18,10 +18,17 @@ interface StoryMapProps {
   studiedIds: Set<string>;
   recallMode: boolean;
   theme: 'light' | 'dark';
+  isMobile?: boolean;
+  mobileShowGeoExtras?: boolean;
+  mobileShowAncientNames?: boolean;
+  mobileShowStateBorders?: boolean;
+  mobileAutoFollow?: boolean;
+  mobileShowAllPins?: boolean;
   onSelectEvent: (ev: HistoryEvent) => void;
   onSelectMarker: (ev: HistoryEvent, markerId: string) => void;
   onSelectRoute: (ev: HistoryEvent, routeIndex: number) => void;
   onSelectSubBattle: (ev: HistoryEvent, subBattleId: string) => void;
+  onSelectBattle?: (ev: HistoryEvent) => void;
 }
 
 const VIEW_W = 1000;
@@ -106,22 +113,51 @@ export function StoryMap({
   studiedIds,
   recallMode,
   theme,
+  isMobile = false,
+  mobileShowGeoExtras,
+  mobileShowAncientNames,
+  mobileShowStateBorders,
+  mobileAutoFollow,
+  mobileShowAllPins,
   onSelectEvent,
   onSelectMarker,
   onSelectRoute,
   onSelectSubBattle,
+  onSelectBattle,
 }: StoryMapProps) {
   const isDark = theme === 'dark';
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [autoFollow, setAutoFollow] = useState(true);
-  const [showGeoExtras, setShowGeoExtras] = useState(true);
+  const [autoFollowState, setAutoFollow] = useState(true);
+  const [showGeoExtrasState, setShowGeoExtras] = useState(true);
   const [ancientNamesOverride, setAncientNamesOverride] = useState<boolean | null>(null);
-  const showAncientNames = ancientNamesOverride ?? slice.era === 'ancient';
-  const [showStateBorders, setShowStateBorders] = useState(true);
-  const [showAllSimultaneous, setShowAllSimultaneous] = useState(false);
+  const [showStateBordersState, setShowStateBorders] = useState(true);
+  const [showAllSimultaneousState, setShowAllSimultaneous] = useState(false);
+
+  const autoFollow = isMobile && mobileAutoFollow !== undefined ? mobileAutoFollow : autoFollowState;
+  const showGeoExtras =
+    isMobile && mobileShowGeoExtras !== undefined ? mobileShowGeoExtras : showGeoExtrasState;
+  const showAncientNames =
+    isMobile && mobileShowAncientNames !== undefined
+      ? mobileShowAncientNames
+      : ancientNamesOverride ?? slice.era === 'ancient';
+  const showStateBorders =
+    isMobile && mobileShowStateBorders !== undefined
+      ? mobileShowStateBorders
+      : showStateBordersState;
+  const showAllSimultaneous =
+    isMobile && mobileShowAllPins !== undefined
+      ? mobileShowAllPins
+      : showAllSimultaneousState;
+
   const [hoveredMarkerKey, setHoveredMarkerKey] = useState<string | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const dragRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
+  const touchRef = useRef<
+    | { mode: 'pan'; x: number; y: number; panX: number; panY: number }
+    | { mode: 'pinch'; dist: number; startZoom: number }
+    | null
+  >(null);
   const panRef = useRef(pan);
   panRef.current = pan;
   const animFrameRef = useRef<number | null>(null);
@@ -133,13 +169,16 @@ export function StoryMap({
     }
   }, []);
 
+  const centerShiftRatio = isMobile ? 0.5 : 0.62;
+  const centerYOffset = isMobile ? -6 : 12;
+
   const projection = useMemo(
     () =>
       geoMercator()
         .center([79.2, 22.6])
         .scale(1160)
-        .translate([VIEW_W * 0.62, VIEW_H / 2 + 12]),
-    []
+        .translate([VIEW_W * centerShiftRatio, VIEW_H / 2 + centerYOffset]),
+    [centerShiftRatio, centerYOffset]
   );
 
   const pathGen = useMemo(() => geoPath().projection(projection), [projection]);
@@ -249,12 +288,13 @@ export function StoryMap({
 
   const arrowId = (color: string) => `arrow-${color.replace(/[^a-zA-Z0-9]/g, '')}`;
 
-  const vbW = VIEW_W / zoom;
-  const vbH = VIEW_H / zoom;
+  const effectiveZoom = zoom * (isMobile ? 1.35 : 1);
+  const vbW = VIEW_W / effectiveZoom;
+  const vbH = VIEW_H / effectiveZoom;
   const vbX = (VIEW_W - vbW) / 2 - pan.x;
   const vbY = (VIEW_H - vbH) / 2 - pan.y;
 
-  const invScale = Math.max(0.55, Math.min(1.05, 1 / Math.pow(zoom, 0.45)));
+  const invScale = Math.max(0.55, Math.min(1.05, 1 / Math.pow(effectiveZoom, 0.45)));
 
   // Compute non-overlapping label positions for route pills and markers using outward radial fanning
   const { placedMarkers, routeLabelPos } = useMemo(() => {
@@ -402,7 +442,7 @@ export function StoryMap({
         for (const [ox, oy] of routeOffsets) {
           const rx = mid[0] + ox * invScale;
           const ry = mid[1] + oy * invScale;
-          if (rx - routeHalfW < 235 || rx + routeHalfW > VIEW_W - 12 || ry - routeHalfH < 48 || ry + routeHalfH > VIEW_H - 18) {
+          if (rx - routeHalfW < (isMobile ? 14 : 235) || rx + routeHalfW > VIEW_W - 12 || ry - routeHalfH < (isMobile ? 28 : 48) || ry + routeHalfH > VIEW_H - 18) {
             continue;
           }
           const box: RectBox = {
@@ -432,7 +472,7 @@ export function StoryMap({
       });
     }
 
-    const isCrowded = rawEntries.length >= 8 && zoom < 1.45;
+    const isCrowded = rawEntries.length >= 8 && effectiveZoom < 1.45;
 
     // Order placement: focused pin first, then outer-rim pins outward-in from cluster center
     const ordered = rawEntries
@@ -530,7 +570,7 @@ export function StoryMap({
         const lx = mx + ox;
         const ly = my + oy;
         // Keep pills inside comfortable visible map region (avoid top HUD & outer off-screen clips)
-        if (lx - sw / 2 < 235 || lx + sw / 2 > VIEW_W - 12 || ly - sh / 2 < 48 || ly + sh / 2 > VIEW_H - 18) {
+        if (lx - sw / 2 < (isMobile ? 14 : 235) || lx + sw / 2 > VIEW_W - 12 || ly - sh / 2 < (isMobile ? 28 : 48) || ly + sh / 2 > VIEW_H - 18) {
           continue;
         }
         const box: RectBox = {
@@ -584,7 +624,7 @@ export function StoryMap({
     }
 
     return { placedMarkers: items, routeLabelPos };
-  }, [visibleEvents, selectedEv, showAllSimultaneous, focusedSubBattleId, focusedMarkerId, invScale, zoom, projection]);
+  }, [visibleEvents, selectedEv, showAllSimultaneous, focusedSubBattleId, focusedMarkerId, invScale, effectiveZoom, isMobile, projection]);
 
   // Smooth Auto-Focus Camera (#1): glide camera to keep focused event/site/route/sub-battle centered cleanly
   useEffect(() => {
@@ -609,11 +649,11 @@ export function StoryMap({
     if (!coords) return;
     const [tx, ty] = coords;
 
-    const vbWNow = VIEW_W / zoom;
-    const rawX = VIEW_W / 2 + (0.62 - 0.5) * vbWNow - tx;
+    const vbWNow = VIEW_W / effectiveZoom;
+    const rawX = VIEW_W / 2 + (centerShiftRatio - 0.5) * vbWNow - tx;
     const rawY = VIEW_H / 2 - ty;
-    const maxX = 220 + Math.max(0, zoom - 1) * 240;
-    const maxY = 190 + Math.max(0, zoom - 1) * 220;
+    const maxX = 240 + Math.max(0, effectiveZoom - 1) * 260;
+    const maxY = 200 + Math.max(0, effectiveZoom - 1) * 240;
     const destX = Math.max(-maxX, Math.min(maxX, rawX));
     const destY = Math.max(-maxY, Math.min(maxY, rawY));
 
@@ -647,7 +687,8 @@ export function StoryMap({
     focusedMarkerId,
     focusedRouteIndex,
     focusedSubBattleId,
-    zoom,
+    effectiveZoom,
+    centerShiftRatio,
     projection,
     cancelCameraAnim,
   ]);
@@ -676,6 +717,53 @@ export function StoryMap({
     dragRef.current = null;
   };
 
+  const handleTouchStart = (e: React.TouchEvent<SVGSVGElement>) => {
+    if (e.touches.length === 2) {
+      cancelCameraAnim();
+      const t1 = e.touches[0];
+      const t2 = e.touches[1];
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+      touchRef.current = { mode: 'pinch', dist, startZoom: zoom };
+      return;
+    }
+    if (e.touches.length === 1) {
+      if ((e.target as HTMLElement).closest('[data-interactive="true"]')) return;
+      cancelCameraAnim();
+      const t = e.touches[0];
+      touchRef.current = { mode: 'pan', x: t.clientX, y: t.clientY, panX: pan.x, panY: pan.y };
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<SVGSVGElement>) => {
+    if (!touchRef.current) return;
+    if (e.touches.length === 2 && touchRef.current.mode === 'pinch') {
+      const t1 = e.touches[0];
+      const t2 = e.touches[1];
+      const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+      const nextZoom = Math.min(
+        3.2,
+        Math.max(0.75, Number((touchRef.current.startZoom * (dist / touchRef.current.dist)).toFixed(2)))
+      );
+      setZoom(nextZoom);
+      return;
+    }
+    if (e.touches.length === 1 && touchRef.current.mode === 'pan') {
+      const t = e.touches[0];
+      const rect = svgRef.current?.getBoundingClientRect();
+      const svgPerPx =
+        rect && rect.width > 0 && rect.height > 0
+          ? Math.max(vbW / rect.width, vbH / rect.height)
+          : 1 / effectiveZoom;
+      const dx = (t.clientX - touchRef.current.x) * svgPerPx;
+      const dy = (t.clientY - touchRef.current.y) * svgPerPx;
+      setPan({ x: touchRef.current.panX + dx, y: touchRef.current.panY + dy });
+    }
+  };
+
+  const handleTouchEnd = () => {
+    touchRef.current = null;
+  };
+
   const resetView = () => {
     cancelCameraAnim();
     setZoom(1);
@@ -684,81 +772,108 @@ export function StoryMap({
 
   return (
     <div className="map-stage">
-      {/* Top-right Map Controls */}
-      <div className="map-controls">
-        <button
-          type="button"
-          className={`map-ctrl-btn ${autoFollow ? 'active' : ''}`}
-          onClick={() => setAutoFollow((v) => !v)}
-          title="Automatically glide camera to focused event, battle, or site"
-        >
-          <LocateFixed size={15} />
-          <span>{autoFollow ? 'Auto-Follow' : 'View Locked'}</span>
-        </button>
-        {visibleEvents.length > 1 && (
-          <button
-            type="button"
-            className={`map-ctrl-btn ${showAllSimultaneous ? 'active' : ''}`}
-            onClick={() => setShowAllSimultaneous((v) => !v)}
-            title="Show markers from all simultaneous events in this period at once"
-          >
-            <MapPin size={15} />
-            <span>{showAllSimultaneous ? 'All Pins: ON' : 'Focus Pin'}</span>
-          </button>
-        )}
-        <button
-          type="button"
-          className={`map-ctrl-btn ${showGeoExtras ? 'active' : ''}`}
-          onClick={() => setShowGeoExtras((v) => !v)}
-          title="Toggle Rivers, Mountains & Passes"
-        >
-          <Layers size={15} />
-          <span>Rivers & Peaks</span>
-        </button>
-        {showGeoExtras && (
-          <button
-            type="button"
-            className={`map-ctrl-btn ${showAncientNames ? 'active' : ''}`}
-            onClick={() => setAncientNamesOverride(!showAncientNames)}
-            title="Show Vedic / Greek ancient river names alongside modern names (auto-ON in Ancient India)"
-          >
-            <ScrollText size={15} />
-            <span>Ancient Names</span>
-          </button>
-        )}
-        <button
-          type="button"
-          className={`map-ctrl-btn ${showStateBorders ? 'active' : ''}`}
-          onClick={() => setShowStateBorders((v) => !v)}
-          title="Toggle Modern State Reference Lines"
-        >
-          <Compass size={15} />
-          <span>States</span>
-        </button>
-        <div className="zoom-pill">
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
-            title="Zoom In"
-          >
-            <Plus size={15} />
-          </button>
-          <span>{Math.round(zoom * 100)}%</span>
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
-            title="Zoom Out"
-          >
-            <Minus size={15} />
-          </button>
-          <button type="button" onClick={resetView} title="Reset Map View">
-            <RotateCcw size={14} />
-          </button>
+      {/* Top-right Map Controls (Desktop full pills; Mobile ultra-minimal zoom icons only) */}
+      {isMobile ? (
+        <div className="map-controls mobile-map-controls">
+          <div className="zoom-pill mobile-zoom-pill">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
+              title="Zoom In"
+              aria-label="Zoom In"
+            >
+              <Plus size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(0.75, Number((z - 0.25).toFixed(2))))}
+              title="Zoom Out"
+              aria-label="Zoom Out"
+            >
+              <Minus size={15} />
+            </button>
+            <button type="button" onClick={resetView} title="Reset Map View" aria-label="Reset Map View">
+              <RotateCcw size={14} />
+            </button>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="map-controls">
+          <button
+            type="button"
+            className={`map-ctrl-btn ${autoFollow ? 'active' : ''}`}
+            onClick={() => setAutoFollow((v) => !v)}
+            title="Automatically glide camera to focused event, battle, or site"
+          >
+            <LocateFixed size={15} />
+            <span>{autoFollow ? 'Auto-Follow' : 'View Locked'}</span>
+          </button>
+          {visibleEvents.length > 1 && (
+            <button
+              type="button"
+              className={`map-ctrl-btn ${showAllSimultaneous ? 'active' : ''}`}
+              onClick={() => setShowAllSimultaneous((v) => !v)}
+              title="Show markers from all simultaneous events in this period at once"
+            >
+              <MapPin size={15} />
+              <span>{showAllSimultaneous ? 'All Pins: ON' : 'Focus Pin'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className={`map-ctrl-btn ${showGeoExtras ? 'active' : ''}`}
+            onClick={() => setShowGeoExtras((v) => !v)}
+            title="Toggle Rivers, Mountains & Passes"
+          >
+            <Layers size={15} />
+            <span>Rivers & Peaks</span>
+          </button>
+          {showGeoExtras && (
+            <button
+              type="button"
+              className={`map-ctrl-btn ${showAncientNames ? 'active' : ''}`}
+              onClick={() => setAncientNamesOverride(!showAncientNames)}
+              title="Show Vedic / Greek ancient river names alongside modern names (auto-ON in Ancient India)"
+            >
+              <ScrollText size={15} />
+              <span>Ancient Names</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className={`map-ctrl-btn ${showStateBorders ? 'active' : ''}`}
+            onClick={() => setShowStateBorders((v) => !v)}
+            title="Toggle Modern State Reference Lines"
+          >
+            <Compass size={15} />
+            <span>States</span>
+          </button>
+          <div className="zoom-pill">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
+              title="Zoom In"
+            >
+              <Plus size={15} />
+            </button>
+            <span>{Math.round(zoom * 100)}%</span>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
+              title="Zoom Out"
+            >
+              <Minus size={15} />
+            </button>
+            <button type="button" onClick={resetView} title="Reset Map View">
+              <RotateCcw size={14} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main SVG Map Canvas */}
       <svg
+        ref={svgRef}
         className="storybook-svg"
         viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
         onWheel={handleWheel}
@@ -766,6 +881,10 @@ export function StoryMap({
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
       >
         <defs>
           <radialGradient id="oceanGrad" cx="50%" cy="55%" r="65%">
@@ -1093,8 +1212,12 @@ export function StoryMap({
                   key={markerKey}
                   data-interactive="true"
                   className="map-clickable"
-                  onMouseEnter={() => setHoveredMarkerKey(markerKey)}
-                  onMouseLeave={() => setHoveredMarkerKey(null)}
+                  onMouseEnter={() => {
+                    if (!isMobile) setHoveredMarkerKey(markerKey);
+                  }}
+                  onMouseLeave={() => {
+                    if (!isMobile) setHoveredMarkerKey(null);
+                  }}
                   onClick={() => onSelectMarker(ev, marker.id)}
                 >
                   <title>
@@ -1118,6 +1241,7 @@ export function StoryMap({
                   )}
 
                   <g transform={`translate(${mx}, ${my}) scale(${invScale})`}>
+                    {isMobile && <circle r={20} fill="transparent" />}
                     {isFocusedMarker && (
                       <circle r={19} fill={color} fillOpacity={0.22} className="pulse-ring" />
                     )}
@@ -1286,7 +1410,13 @@ export function StoryMap({
                 <g
                   data-interactive="true"
                   className="map-clickable"
-                  onClick={() => (activeSb ? onSelectSubBattle(ev, activeSb.id) : onSelectEvent(ev))}
+                  onClick={() =>
+                    activeSb
+                      ? onSelectSubBattle(ev, activeSb.id)
+                      : onSelectBattle
+                      ? onSelectBattle(ev)
+                      : onSelectEvent(ev)
+                  }
                 >
                   <title>{`Battle: ${attacker.name} vs ${defender.name} — ${battleToRender.outcomeTag}`}</title>
                   {Math.hypot(ax - cx, ay - cy) > 22 && (
@@ -1391,6 +1521,7 @@ export function StoryMap({
 
                   {/* Cartoon Clash Starburst */}
                   <g transform={`translate(${cx}, ${cy}) scale(${invScale})`} filter="url(#cardShadow)">
+                    {isMobile && <circle r={24} fill="transparent" />}
                     {isSelected && (
                       <circle r={26} fill="#f59e0b" fillOpacity={0.22} className="pulse-ring" />
                     )}
@@ -1428,7 +1559,7 @@ export function StoryMap({
         </g>
 
         {/* Compass Rose */}
-        <g transform="translate(360, 745)" opacity={0.85} pointerEvents="none">
+        <g transform={isMobile ? 'translate(86, 742)' : 'translate(360, 745)'} opacity={0.85} pointerEvents="none">
           <circle
             r={26}
             fill={isDark ? '#0b0b0e' : '#fffaf0'}
