@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Circle,
   Copy,
   Download,
   Eye,
@@ -171,6 +172,18 @@ export function App() {
       // ignore storage errors
     }
   }, [studiedIds]);
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) {
+        setStudiedIds(loadStudied());
+      } else if (e.key === THEME_STORAGE_KEY && (e.newValue === 'light' || e.newValue === 'dark')) {
+        setTheme(e.newValue);
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   const matchesFilters = useCallback(
     (ev: HistoryEvent): boolean => {
@@ -535,6 +548,26 @@ export function App() {
                   : selectedEvent.title
                 : 'History'}
             </div>
+            {selectedEvent && (
+              <button
+                type="button"
+                className={`mobile-top-studied-btn ${
+                  studiedIds.has(selectedEvent.id) ? 'done' : ''
+                }`}
+                onClick={() => toggleStudied(selectedEvent.id)}
+                aria-label={
+                  studiedIds.has(selectedEvent.id) ? 'Marked as studied' : 'Mark as studied'
+                }
+                aria-pressed={studiedIds.has(selectedEvent.id)}
+              >
+                {studiedIds.has(selectedEvent.id) ? (
+                  <CheckCircle2 size={14} />
+                ) : (
+                  <Circle size={14} />
+                )}
+                <span>{studiedIds.has(selectedEvent.id) ? 'Studied' : 'Study'}</span>
+              </button>
+            )}
           </div>
         ) : (
           <div className="brand-block">
