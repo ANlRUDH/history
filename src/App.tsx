@@ -6,6 +6,8 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   Eye,
@@ -115,6 +117,7 @@ export function App() {
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
   const isMobile = useIsMobile();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileCardCollapsed, setMobileCardCollapsed] = useState(false);
   const [mobileAutoFollow, setMobileAutoFollow] = useState(true);
   const [mobileShowGeoExtras, setMobileShowGeoExtras] = useState(true);
   const [mobileAncientNamesOverride, setMobileAncientNamesOverride] = useState<boolean | null>(null);
@@ -819,7 +822,7 @@ export function App() {
         }`}
       >
         <div className="map-pane">
-          {/* Mobile shows clean map only (empty-filter fallback only if 0 matches); Desktop shows era-hud-card */}
+          {/* Mobile collapsible Era & Events card (shown on every event page; collapsible on tap) */}
           {isMobile ? (
             !hasMatches ? (
               <div className="mobile-empty-overlay">
@@ -843,7 +846,146 @@ export function App() {
                   </button>
                 </div>
               </div>
-            ) : null
+            ) : (
+              <div className={`mobile-era-card ${mobileCardCollapsed ? 'is-collapsed' : ''}`}>
+                {mobileCardCollapsed ? (
+                  <div className="mobile-era-collapsed-bar">
+                    <button
+                      type="button"
+                      className="mobile-era-collapsed-main"
+                      onClick={() => setMobileCardCollapsed(false)}
+                      aria-expanded={false}
+                      aria-label="Expand period overview card"
+                    >
+                      <span
+                        className="mobile-era-dot"
+                        style={{ backgroundColor: eraStyle.color }}
+                      />
+                      <span className="mobile-era-collapsed-title">
+                        {currentSlice.headline}
+                      </span>
+                      <span className="slice-counter">
+                        {safeSliceIndex + 1}/{filteredSlices.length}
+                      </span>
+                    </button>
+                    {selectedEvent && (
+                      <button
+                        type="button"
+                        className={`sim-copy-btn mobile-collapsed-copy ${
+                          copiedPromptId === selectedEvent.id ? 'copied' : ''
+                        }`}
+                        onClick={() => void handleCopyPrompt(selectedEvent)}
+                        aria-label={`Copy AI summary prompt for ${selectedEvent.title}`}
+                        title="Copy AI summary prompt"
+                      >
+                        {copiedPromptId === selectedEvent.id ? (
+                          <Check size={14} />
+                        ) : (
+                          <Copy size={14} />
+                        )}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="mobile-collapse-btn"
+                      onClick={() => setMobileCardCollapsed(false)}
+                      aria-label="Expand period overview card"
+                    >
+                      <ChevronDown size={16} />
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div
+                      className="mobile-era-card-head"
+                      onClick={() => setMobileCardCollapsed(true)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setMobileCardCollapsed(true);
+                        }
+                      }}
+                      aria-expanded={true}
+                      aria-label="Collapse period overview card"
+                    >
+                      <span className="era-tag" data-era={currentSlice.era}>
+                        {eraStyle.label} • {currentSlice.periodLabel}
+                      </span>
+                      <div className="mobile-era-head-right">
+                        <span className="slice-counter">
+                          Slice {safeSliceIndex + 1}/{filteredSlices.length}
+                        </span>
+                        <span className="mobile-collapse-btn" aria-hidden="true">
+                          <ChevronUp size={15} />
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mobile-era-card-body">
+                      <h2 className="mobile-era-headline">{currentSlice.headline}</h2>
+                      <p className="mobile-era-summary">{currentSlice.summary}</p>
+
+                      {currentSlice.ambientTerritories &&
+                        currentSlice.ambientTerritories.length > 0 && (
+                          <div className="territory-legend">
+                            {currentSlice.ambientTerritories.map((t) => (
+                              <span key={t.id} className="terr-chip">
+                                <span
+                                  className="terr-swatch"
+                                  style={{ backgroundColor: t.color }}
+                                />
+                                <span>{t.name}</span>
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                      <div className="simultaneous-list mobile-sim-list">
+                        <div className="sim-label">
+                          Events in this period ({currentSlice.events.length}) — tap to inspect:
+                        </div>
+                        {currentSlice.events.map((ev, idx) => {
+                          const isSel = selectedEvent?.id === ev.id;
+                          const done = studiedIds.has(ev.id);
+                          const isCopied = copiedPromptId === ev.id;
+                          return (
+                            <div key={ev.id} className="sim-row">
+                              <button
+                                type="button"
+                                className={`sim-item ${isSel ? 'selected' : ''}`}
+                                onClick={() => handleSelectEvent(ev)}
+                              >
+                                <span className="sim-num">{idx + 1}</span>
+                                <span className="sim-emoji">{kindBadge(ev.kind)}</span>
+                                <span className="sim-title">
+                                  {recallMode ? `Event ${idx + 1}` : ev.title}
+                                </span>
+                                {done && <CheckCircle2 size={14} className="sim-done-icon" />}
+                              </button>
+                              <button
+                                type="button"
+                                className={`sim-copy-btn ${isCopied ? 'copied' : ''}`}
+                                onClick={() => void handleCopyPrompt(ev)}
+                                aria-label={`Copy AI summary prompt for ${ev.title}`}
+                                title={
+                                  isCopied
+                                    ? 'Prompt copied!'
+                                    : 'Copy AI summary prompt (ChatGPT / Gemini / Claude)'
+                                }
+                              >
+                                {isCopied ? <Check size={14} /> : <Copy size={14} />}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            )
           ) : (
             /* Active Era + Simultaneous Events Floating Card (Desktop) */
             <div className="era-hud-card">
@@ -975,6 +1117,13 @@ export function App() {
             >
               Open Study Card: {selectedEvent.title.slice(0, 32)}…
             </button>
+          )}
+
+          {isMobile && copiedPromptId && (
+            <div className="mobile-copy-toast" role="status" aria-live="polite">
+              <Check size={14} />
+              <span>Study prompt copied to clipboard</span>
+            </div>
           )}
         </div>
 
